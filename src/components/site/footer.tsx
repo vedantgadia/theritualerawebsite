@@ -174,7 +174,7 @@ export function Footer() {
                 to="/made-to-measure"
                 className="text-sm font-light text-washed transition-colors hover:text-ritual"
               >
-                Made-to-measure
+                Made for you
               </Link>
             </li>
             <li>

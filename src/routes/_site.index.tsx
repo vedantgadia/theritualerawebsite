@@ -129,14 +129,12 @@ function Home() {
       <div className="border-y border-sand/70 bg-linen py-3.5 text-ink">
         <Marquee duration={45}>
           {[
+            "One of one",
+            "Never mass-produced",
+            "Made in Mumbai",
+            "Made for you",
             "Denim, Reimagined",
-            "Made in-house in Mumbai",
-            "Crochet",
-            "Ajrakh",
-            "Chanderi",
-            "Limited editions",
             "Her Forever Prêt",
-            "Hand embroidery",
           ].map((t) => (
             <span
               key={t}
@@ -350,7 +348,7 @@ function Home() {
             "On orders above ₹5,000",
             "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01",
           ],
-          ["Easy exchanges", "Within 7 days of delivery", "M4 9h13l-3-3M20 15H7l3 3"],
+          ["One of one", "Each design made once", "M12 3v4M7 7h10l2 14H5L7 7zM10 12h4"],
           [
             "Secure payments",
             "UPI, cards & netbanking",
@@ -389,34 +387,19 @@ function Home() {
 
 const DIFFERENCE = [
   {
-    title: "Denim, at the heart",
-    body: "Every collection begins with denim, pieced, panelled and paired with Indian textiles you won't find on a high-street rail.",
-    icon: "M6 3h12l1 18h-5l-2-9-2 9H5L6 3zM6 7h12M9 3v4M15 3v4",
-  },
-  {
-    title: "Made in our Mumbai studio",
-    body: "Designed, cut and stitched in-house, so every seam passes through hands we know by name.",
-    icon: "M4 20V10l8-6 8 6v10H4zM9 20v-5h6v5M4 20h16",
-  },
-  {
-    title: "Limited by design",
-    body: "Small runs, never mass-produced. When a piece sells out it rarely returns, which is what makes it yours.",
+    title: "One of one",
+    body: "We make a single piece of every design. Once it's yours, no one else will be wearing it, and every visit brings pieces you haven't seen before.",
     icon: "M12 3v4M7 7h10l2 14H5L7 7zM10 12h4",
   },
   {
-    title: "Craft you notice up close",
-    body: "Hand embroidery, crochet panels, ajrakh blocks and sashiko-inspired running stitch. Details made to be looked at twice.",
-    icon: "M12 12c-3-5-7-4-7-1s4 3 7 1zm0 0c3-5 7-4 7-1s-4 3-7 1zm0 0c-4 3-4 7-1 7s3-4 1-7zM12 12v9",
+    title: "Never mass-produced",
+    body: "No production lines and no bulk runs. Each piece is cut and stitched in our Mumbai studio, which keeps us sustainable and free to keep making new collections.",
+    icon: "M4 20V10l8-6 8 6v10H4zM9 20v-5h6v5M4 20h16",
   },
   {
-    title: "Made to your measure",
-    body: "Between sizes, or want a longer hem? Message us and we'll cut the piece to your measurements.",
+    title: "Made to your wish",
+    body: "Love a piece but want it in your size, a longer hem or a different sleeve? Tell us, and we'll do our best to make it exactly as you'd like.",
     icon: "M3 9h18v6H3zM7 9v3M11 9v2M15 9v3M19 9v2",
-  },
-  {
-    title: "Designed beyond a season",
-    body: "Elevated essentials made to be worn, repeated and reimagined for years, never a passing trend.",
-    icon: "M12 3a9 9 0 1 0 9 9M12 7v5l3 3M21 3v6h-6",
   },
 ];
 
@@ -427,12 +410,12 @@ function Difference() {
         {/* Heading + craft image, held in place while the list scrolls */}
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="reveal">
-            <p className="eyebrow mb-4">Why it feels different</p>
+            <p className="eyebrow mb-4">Our promise</p>
             <h2 className="font-display text-[2.4rem] leading-[1.05] text-ink sm:text-6xl">
-              Made with <em className="font-normal italic text-ritual">intention</em>
+              Made once, made <em className="font-normal italic text-ritual">for you</em>
             </h2>
             <p className="mt-5 max-w-sm text-[15px] font-light leading-relaxed text-deep-denim">
-              Six things we never compromise on, from the first sketch to the last running stitch.
+              Three things we never compromise on, from the first sketch to the last running stitch.
             </p>
           </div>
           <div className="relative mt-10 hidden max-w-md lg:block">
@@ -550,8 +533,13 @@ function Hero({ looks }: { looks: CatalogProduct[] }) {
             className="rise-in mx-auto mt-5 max-w-md text-[15px] font-light leading-relaxed text-deep-denim lg:mx-0"
             style={{ animationDelay: "0.8s" }}
           >
-            Elevated everyday silhouettes, made in-house in Mumbai. Denim, reimagined through
-            crochet, ajrakh, chanderi and hand embroidery.
+            <span className="block font-display text-xl italic text-ritual">
+              Made once, made for you.
+            </span>
+            <span className="mt-2 block">
+              One piece per design, made in-house in Mumbai. Denim, reimagined through crochet,
+              ajrakh, chanderi and hand embroidery.
+            </span>
           </p>
           <div
             className="rise-in mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { CatalogProduct } from "@/lib/shop.functions";
 import { formatINR } from "@/lib/format";
 import { Badge } from "@/components/ui/brand";
+import { oneOfOneLabel } from "@/lib/catalog";
 
 export function ProductCard({
   product,
@@ -20,7 +21,7 @@ export function ProductCard({
           src={imgs[0]}
           alt={product.name}
           loading={priority ? "eager" : "lazy"}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.03]"
+          className={`absolute inset-0 h-full w-full object-cover ${totalStock === 0 ? "opacity-60 grayscale-[35%]" : ""} transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.03]`}
         />
         {/* Second image is a close-up of the garment: swaps in on hover so the detail does the talking. */}
         {imgs[1] && (
@@ -35,8 +36,8 @@ export function ProductCard({
         <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {product.isNew && <Badge tone="ink">New</Badge>}
           {product.limitedEdition && <Badge tone="gold">Limited Edition</Badge>}
-          {totalStock > 0 && totalStock <= 2 && <Badge tone="rust">Only {totalStock} left</Badge>}
-          {totalStock === 0 && <Badge tone="ink">Sold out</Badge>}
+          {totalStock > 0 && <Badge tone="gold">{oneOfOneLabel(product.sizes)}</Badge>}
+          {totalStock === 0 && <Badge tone="ink">Found her home</Badge>}
         </div>
         {totalStock > 0 && (
           <div className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-center gap-3 bg-ivory/95 py-2.5 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 max-lg:hidden">

@@ -147,6 +147,9 @@ export function CartDrawer() {
                   ? "Shipping is on us. Your order qualifies for free delivery."
                   : `${formatINR(shippingFee)} shipping · add ${formatINR(remaining)} for free shipping`}
               </p>
+              <p className="mt-3 font-script text-2xl leading-none text-ritual">
+                You own the only one.
+              </p>
               <CheckoutButton className="mt-4 flex h-12 w-full items-center justify-center rounded-[2px] bg-primary font-sans text-sm font-medium text-primary-foreground transition-colors hover:bg-[#2a4a76]" />
               <Link
                 to="/cart"

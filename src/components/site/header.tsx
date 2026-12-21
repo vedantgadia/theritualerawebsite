@@ -22,10 +22,10 @@ function Wordmark({ compact = false }: { compact?: boolean }) {
 }
 
 const ANNOUNCEMENTS = [
+  "One piece per design · New pieces every week · Customisation on request",
   "Complimentary shipping across India on orders above ₹5,000",
-  "New arrivals: the Autumn Edit is here",
-  "Designed & made in-house in Mumbai · Limited editions",
-  "Made-to-measure on request. Any piece, cut to you",
+  "Never mass-produced. Made in-house in Mumbai",
+  "Made for you: tell us your size or wish, we'll make it",
 ];
 
 function AnnouncementBar() {

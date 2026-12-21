@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_site/about")({
     meta: seo({
       title: "About Us",
       description:
-        "The Ritual Era designs timeless everyday wear for the modern woman, made in-house in Mumbai in limited editions.",
+        "The Ritual Era designs timeless everyday wear for the modern woman, made once, by hand, in our Mumbai studio. One piece per design, never mass-produced.",
       image: "/media/founder-priyanka.webp",
     }),
   }),
@@ -21,12 +21,16 @@ const PILLARS = [
     body: "Denim is our constant. We reimagine it through Indian textiles like ajrakh, hakoba, chanderi and crochet, and through unexpected fabric pairings.",
   },
   {
-    title: "Made in-house",
-    body: "Every piece is designed, cut and stitched in our Mumbai studio, in small limited editions. When it's gone, it's gone.",
+    title: "One of one",
+    body: "We make a single piece of every design. The piece you choose is yours alone, and each time you visit you'll find something new.",
   },
   {
-    title: "Longevity over excess",
-    body: "Our collections are designed to be worn, repeated and reimagined: a lasting part of your wardrobe, not a passing moment.",
+    title: "Never mass-produced",
+    body: "No production lines, no bulk runs. Every piece is cut and stitched in our Mumbai studio. Making less keeps us sustainable, and frees us to keep creating new collections.",
+  },
+  {
+    title: "Made for you",
+    body: "Want a piece in your size, a different length or another fabric? Tell us, and we'll do our best to make it exactly as you wish.",
   },
 ];
 
@@ -146,6 +150,12 @@ function About() {
             />
           </div>
           <div className="space-y-10">
+            <div className="reveal">
+              <p className="eyebrow mb-3">Our promise</p>
+              <h2 className="font-display text-4xl leading-tight text-ink sm:text-5xl">
+                Made once, made <em className="font-normal italic text-ritual">for you</em>
+              </h2>
+            </div>
             {PILLARS.map((p, i) => (
               <div key={p.title} className="reveal flex gap-6">
                 <span className="font-display text-3xl text-gold">0{i + 1}</span>
