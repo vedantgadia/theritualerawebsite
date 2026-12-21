@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState, type ReactNode } from "react";
 import type { CatalogProduct } from "@/lib/shop.functions";
+import { SIZES } from "@/lib/catalog";
 import { ProductCard } from "@/components/site/product-card";
 import { StitchDivider } from "@/components/site/motion";
 import { useReveal } from "@/hooks/use-reveal";
@@ -13,8 +14,6 @@ const PRICE_BANDS = [
   { label: "₹4,000 – ₹5,500", min: 4000, max: 5500 },
   { label: "Above ₹5,500", min: 5501, max: Infinity },
 ];
-
-const SIZES = ["XS", "S", "M", "L", "XL"];
 
 /** A category tab; no category means "All clothing". */
 export interface ListingTab {

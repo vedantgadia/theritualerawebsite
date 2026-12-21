@@ -46,6 +46,7 @@ const SIZE_CHART = [
   ["M", "36", "30", "39", "15"],
   ["L", "38", "32", "41", "15.5"],
   ["XL", "40", "34", "43", "16"],
+  ["XXL", "42", "36", "45", "16.5"],
 ];
 
 function ProductPage() {
@@ -184,7 +185,7 @@ function ProductPage() {
                 Size guide
               </button>
             </div>
-            <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label="Size">
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
               {product.sizes.map((s) => {
                 const soldOut = s.stock === 0;
                 return (
@@ -197,7 +198,7 @@ function ProductPage() {
                       setSize(s.size);
                       setError(false);
                     }}
-                    className={`h-11 rounded-[2px] border font-sans text-xs tracking-[0.1em] transition-colors ${
+                    className={`h-11 min-w-14 rounded-[2px] border px-4 font-sans text-xs tracking-[0.1em] transition-colors ${
                       soldOut
                         ? "cursor-not-allowed border-border text-stone line-through"
                         : size === s.size
@@ -331,6 +332,10 @@ function ProductPage() {
             ))}
           </tbody>
         </table>
+        <p className="mt-5 text-sm font-light leading-relaxed text-washed">
+          Free Size pieces have a relaxed cut. Check the fit notes on the piece, or message us if
+          you're unsure.
+        </p>
       </Sheet>
     </>
   );
