@@ -4,7 +4,8 @@
  * Pure module: safe to import from server functions, scripts and tests.
  */
 
-export const SIZES = ["XS", "S", "M", "L", "XL"] as const;
+/** In display order. Most designs come in a single size. */
+export const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "Free Size"] as const;
 
 export interface SizeStock {
   size: string;

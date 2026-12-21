@@ -6,7 +6,7 @@
  *   Product
  *     Title / Description / Media / Status ......... name, description, photos, published
  *     Product type .................................. primary category name, e.g. "Tops & Shirts"
- *     Option "Size" (XS–XL), one variant per size .... price, compare-at price, stock per size
+ *     Option "Size" (XS–XXL or Free Size), a variant per size .. price, compare-at price, stock
  *     Tags
  *       new, limited-edition, featured ............... badges and home-page picks
  *       category:<slug> ............................. every category the piece is listed in
