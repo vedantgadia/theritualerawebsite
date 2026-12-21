@@ -54,7 +54,7 @@ function ContactPage() {
           <ContactItem label="Studio">Mumbai, India</ContactItem>
           <ContactItem label="Hours">10am–7pm, closed on public holidays</ContactItem>
           <div className="border-t border-border pt-8">
-            <p className="font-display text-xl text-ink">Made to your measure</p>
+            <p className="font-display text-xl text-ink">Made for you</p>
             <p className="mt-2 text-sm font-light leading-relaxed text-washed">
               Any piece can be made to your measurements.
             </p>
@@ -62,7 +62,7 @@ function ContactPage() {
               to="/made-to-measure"
               className="mt-4 inline-block font-sans text-sm font-medium text-ritual underline underline-offset-4"
             >
-              Request made-to-measure
+              Customise a piece
             </Link>
           </div>
         </aside>

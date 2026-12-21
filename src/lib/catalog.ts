@@ -88,7 +88,13 @@ export const SHIPPING_FEE = 150;
 export const FREE_SHIPPING_THRESHOLD = 5000;
 
 export const SHIPPING_RETURNS =
-  "Ships within 3–5 working days across India. Free shipping on orders above ₹5,000. Exchanges accepted within 7 days of delivery on unworn pieces with tags attached.";
+  "Ships within 3–5 working days across India. Free shipping on orders above ₹5,000. Within 7 days of delivery, you can exchange an unworn piece (tags attached) for another piece, or we can alter or remake it in your size.";
+
+/* We make one piece per design (sometimes one per size). Badge text for an in-stock piece. */
+export function oneOfOneLabel(sizes: SizeStock[]): string {
+  const left = sizes.filter((s) => s.stock > 0).length;
+  return left > 1 ? "One per size" : "1 of 1";
+}
 
 export const sizeOrder = (size: string) => {
   const i = (SIZES as readonly string[]).indexOf(size);

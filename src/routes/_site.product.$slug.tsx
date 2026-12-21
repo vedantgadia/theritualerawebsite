@@ -2,6 +2,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { getCollections, getProductBySlug, getRelatedProducts } from "@/lib/shop.functions";
 import { formatINR } from "@/lib/format";
+import { oneOfOneLabel } from "@/lib/catalog";
 import { useBag } from "@/lib/cart";
 import { Accordion, Badge, Button, Sheet } from "@/components/ui/brand";
 import { ProductCard } from "@/components/site/product-card";
@@ -59,7 +60,6 @@ function ProductPage() {
   const [mtmOpen, setMtmOpen] = useState(false);
 
   const totalStock = product.sizes.reduce((s, sz) => s + sz.stock, 0);
-  const selected = product.sizes.find((s) => s.size === size);
 
   function addToBag() {
     if (!size) {
@@ -158,7 +158,8 @@ function ProductPage() {
           <div className="flex flex-wrap gap-1.5">
             {product.isNew && <Badge tone="ink">New</Badge>}
             {product.limitedEdition && <Badge tone="gold">Limited Edition</Badge>}
-            {totalStock > 0 && totalStock <= 2 && <Badge tone="rust">Only {totalStock} left</Badge>}
+            {totalStock > 0 && <Badge tone="gold">{oneOfOneLabel(product.sizes)}</Badge>}
+            {totalStock === 0 && <Badge tone="ink">Found her home</Badge>}
           </div>
           <h1 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
             {product.name}
@@ -169,6 +170,13 @@ function ProductPage() {
           <p className="mt-5 text-lg text-ink">
             {formatINR(product.price)}
             <span className="ml-2 text-xs font-light text-taupe">Inclusive of all taxes</span>
+          </p>
+          <p className="mt-3 border-l-2 border-gold pl-3 text-[13px] font-light leading-relaxed text-deep-denim">
+            {totalStock === 0
+              ? "This piece was one of one, and it has found its home. We can make something like it for you."
+              : oneOfOneLabel(product.sizes) === "1 of 1"
+                ? "This piece is one of one. Once it finds its home, it's gone for good."
+                : "We made a single piece in each size. Once one finds its home, it's gone for good."}
           </p>
 
           <p className="mt-6 text-sm font-light leading-relaxed text-deep-denim">
@@ -212,34 +220,28 @@ function ProductPage() {
               })}
             </div>
             <p className="mt-2 min-h-5 text-xs font-light">
-              {error ? (
-                <span className="text-terracotta">Please choose a size.</span>
-              ) : selected && selected.stock <= 2 ? (
-                <span className="text-terracotta">
-                  Only {selected.stock} left in {selected.size}.
-                </span>
-              ) : null}
+              {error ? <span className="text-terracotta">Please choose a size.</span> : null}
             </p>
           </div>
 
           <Button className="mt-3 w-full" size="lg" onClick={addToBag} disabled={totalStock === 0}>
-            {totalStock === 0 ? "Sold out" : "Add to bag"}
+            {totalStock === 0 ? "Found her home" : "Add to bag"}
           </Button>
           <Button variant="outline" className="mt-2 w-full" onClick={() => setMtmOpen(true)}>
-            Request made-to-measure
+            {totalStock === 0 ? "Make one like this for me" : "Customise this piece"}
           </Button>
 
           <ul className="mt-6 grid grid-cols-3 gap-2 text-center font-sans text-xs text-taupe">
             <li className="border border-border px-2 py-3">Made in Mumbai</li>
             <li className="border border-border px-2 py-3">Free shipping over ₹5,000</li>
-            <li className="border border-border px-2 py-3">7-day exchange</li>
+            <li className="border border-border px-2 py-3">One of one</li>
           </ul>
 
           <div className="mt-6 border-l-2 border-sand pl-5">
             <p className="font-script text-3xl leading-none text-ritual">made with care</p>
             <p className="mt-2 text-sm leading-relaxed text-deep-denim">
-              Cut and stitched in our Mumbai studio, in a small run. Not sure about the size, the
-              fit or the fabric? Ask us; we're happy to help.
+              Cut and stitched once, in our Mumbai studio, never mass-produced. Not sure about the
+              size, the fit or the fabric? Ask us; we're happy to help.
             </p>
             <a
               href={whatsappLink(`Hi! I have a question about the ${product.name}.`)}
@@ -298,14 +300,14 @@ function ProductPage() {
         </section>
       )}
 
-      <Sheet open={mtmOpen} onClose={() => setMtmOpen(false)} title="Made-to-measure">
+      <Sheet open={mtmOpen} onClose={() => setMtmOpen(false)} title="Made for you">
         <MtmForm key={product.slug} productSlug={product.slug} productName={product.name} />
       </Sheet>
 
       <Sheet open={guideOpen} onClose={() => setGuideOpen(false)} title="Size guide">
         <p className="text-sm font-light leading-relaxed text-washed">
-          Body measurements in inches. Between sizes? Size up for a relaxed fit, or message us for
-          made-to-measure.
+          Body measurements in inches. Between sizes? Size up for a relaxed fit, or ask us to make
+          the piece in your size.
         </p>
         <table className="mt-6 w-full text-left text-sm">
           <thead>

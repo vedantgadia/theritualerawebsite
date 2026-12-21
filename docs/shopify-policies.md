@@ -10,7 +10,7 @@ Drafted 21 November 2026 for The Ritual Era (store `cuzujw-1p`). The Privacy Pol
 - **Tax**: the business is not GST-registered, so the policies say no tax is added at checkout (checked 21 Nov 2026: Shopify adds no tax to orders). Update this wording if the business registers for GST.
 - **Phone number**: +91 97697 28791 (confirmed).
 - **Email**: info@theritualera.com (confirmed).
-- **Refunds**: exchanges only (no refunds for change of mind). Refunds only for damaged, defective or wrong items, or cancellation before dispatch. Store credit is valid for 12 months. Sale items cannot be exchanged.
+- **Refunds**: exchange for another piece, or alter or remake it in your size (no refunds for change of mind). Refunds only for damaged, defective or wrong items, or cancellation before dispatch. Store credit is valid for 12 months. Sale items cannot be exchanged.
 - **Timings**: 48 hours to report damage. Dispatch in 3–5 working days (as on the product pages). Delivery in 2–4 working days to metros and 4–7 elsewhere. Refunds processed in 5–7 working days.
 - **Return shipping**: the customer pays to send back a size or style exchange, and the brand pays to send the replacement.
 - **Shipping area**: India only, which matches the store's only shipping zone.
@@ -20,17 +20,20 @@ Drafted 21 November 2026 for The Ritual Era (store `cuzujw-1p`). The Privacy Pol
 
 ## Refund & Exchange Policy
 
-_Last updated: 21 November 2026_
+_Last updated: 21 December 2026_
 
-Every piece from The Ritual Era is designed and made in small runs in our Mumbai studio. We want you to love what you receive, so we offer easy exchanges.
+We make only one piece of each design, by hand, in our Mumbai studio. Because there is no second piece in another size to swap, we offer to exchange it for another piece, or to alter or remake it in your size.
 
 ### Exchanges
 
-- You can request an exchange for a different size or another piece of equal or higher value within **7 days of delivery**.
+- Within **7 days of delivery**, you can ask us to:
+  - **exchange** the piece for another piece of equal or higher value; or
+  - **alter** it to fit you, or **remake** the same design in your size.
+- We confirm the details and timeline of an alteration or remake with you before we start.
 - Pieces must be unworn, unwashed and unaltered, with all original tags and packaging attached.
-- To start an exchange, email info@theritualera.com or WhatsApp us on +91 97697 28791 with your order number and the piece you would like instead. We will share the return address or arrange a pickup where available.
-- Once we receive and check the piece, we dispatch the replacement within 3–5 working days. If the replacement costs more, we will send you a link to pay the difference.
-- If the size or piece you want is no longer available, we will issue store credit for the amount paid, valid for 12 months.
+- To start an exchange, email info@theritualera.com or WhatsApp us on +91 97697 28791 with your order number and what you would like: another piece, an alteration or a remake. We will share the return address or arrange a pickup where available.
+- Once we receive and check the piece, we dispatch an exchanged piece within 3–5 working days. An altered or remade piece is sent once it is ready. If the piece you exchange for costs more, we will send you a link to pay the difference.
+- If you would rather not exchange, alter or remake the piece, we will issue store credit for the amount paid, valid for 12 months.
 
 ### Refunds
 We do not offer refunds for change of mind. We refund to your original payment method only when:
@@ -43,12 +46,12 @@ Approved refunds are processed within 5–7 working days. Your bank or card prov
 
 ### Pieces that cannot be exchanged
 
-- Made-to-measure and customised pieces, which are made specially for you.
+- Customised and made-to-measure pieces, which are made specially for you (we will still alter them if the fit is not right).
 - Pieces bought on sale or with a discount code, unless they arrive damaged, defective or incorrect.
 - Gift cards.
 
 ### Return shipping
-We cover return shipping for damaged, defective or incorrect items. For exchanges of size or style, the cost of sending the piece back to us is yours, and we cover the cost of sending the replacement to you.
+We cover return shipping for damaged, defective or incorrect items. For exchanges, alterations and remakes, the cost of sending the piece back to us is yours, and we cover the cost of sending it back to you.
 
 ### Questions
 Email info@theritualera.com or WhatsApp +91 97697 28791, 10am–7pm (closed on public holidays).

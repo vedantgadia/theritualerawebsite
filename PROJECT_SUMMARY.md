@@ -354,6 +354,7 @@ What was done (`src/server.ts`, `src/lib/build-id.ts`, `src/hooks/use-version-ch
    3. "Add a section in the middle highlighting the USP without saying USP" → "Made with _intention_" section.
    4. "Maybe add a styling tips page" → Style Notes page.
 7. **Cache fix** — see section 7.
+8. **One of one** (21 Dec 2026). The brand makes one piece per design (sometimes one per size), never mass-produced, and customises on request. Core line "Made once, made for you." The home page's "Made with intention" became three promises (One of one, Never mass-produced, Made to your wish). Product pages show a "1 of 1" or "One per size" badge (`oneOfOneLabel` in `catalog.ts`). Sold pieces stay listed under "Found their home" (faded) with a link to customise. `/made-to-measure` is now the "Made for you" page. The announcement bar, ticker, About and bag carry the same message. The exchange policy now offers another piece, or an alteration or remake in your size (`docs/shopify-policies.md`; the owner pastes it into Shopify).
 
 ---
 

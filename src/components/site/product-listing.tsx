@@ -22,6 +22,39 @@ export interface ListingTab {
   active: boolean;
 }
 
+const inStock = (p: CatalogProduct) => p.sizes.some((s) => s.stock > 0);
+
+/* Pieces that have sold stay on show, faded, as proof that each one was made once. */
+function FoundTheirHome({ products }: { products: CatalogProduct[] }) {
+  return (
+    <div className="mt-20 border-t border-dashed border-taupe/40 pt-14 sm:mt-24">
+      <div className="reveal mx-auto mb-10 max-w-xl text-center sm:mb-12">
+        <p className="eyebrow mb-3">Found their home</p>
+        <h2 className="font-display text-3xl leading-tight text-ink sm:text-4xl">
+          Made once, and <em className="font-normal italic text-ritual">gone for good</em>
+        </h2>
+        <p className="mt-4 text-sm font-light leading-relaxed text-washed">
+          Each of these was the only one of its kind, and now belongs to someone. Love one? We can
+          make something like it for you.
+        </p>
+        <Link
+          to="/made-to-measure"
+          className="mt-5 inline-block font-sans text-sm font-medium text-ritual underline underline-offset-4"
+        >
+          Ask us to make yours
+        </Link>
+      </div>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-y-14">
+        {products.map((p, i) => (
+          <div key={p.id} className="reveal" style={{ transitionDelay: `${(i % 4) * 80}ms` }}>
+            <ProductCard product={p} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Shared editorial listing: page heading, optional sub-navigation, a quiet filter bar and the product grid. */
 export function ProductListing({
   eyebrow,
@@ -58,6 +91,8 @@ export function ProductListing({
     if (sort === "newest") return [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     return list;
   }, [products, sort, size, band]);
+  const available = shown.filter(inStock);
+  const homed = shown.filter((p) => !inStock(p));
 
   return (
     <div ref={ref as React.RefObject<HTMLDivElement>}>
@@ -178,13 +213,16 @@ export function ProductListing({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-y-14">
-            {shown.map((p, i) => (
-              <div key={p.id} className="reveal" style={{ transitionDelay: `${(i % 4) * 80}ms` }}>
-                <ProductCard product={p} priority={i < 4} />
-              </div>
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-y-14">
+              {available.map((p, i) => (
+                <div key={p.id} className="reveal" style={{ transitionDelay: `${(i % 4) * 80}ms` }}>
+                  <ProductCard product={p} priority={i < 4} />
+                </div>
+              ))}
+            </div>
+            {homed.length > 0 && <FoundTheirHome products={homed} />}
+          </>
         )}
         <StitchDivider className="mx-auto mt-20 max-w-md" />
       </section>

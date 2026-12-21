@@ -16,9 +16,9 @@ export const Route = createFileRoute("/_site/made-to-measure")({
   },
   head: () => ({
     meta: seo({
-      title: "Made-to-measure",
+      title: "Made for you",
       description:
-        "Any piece from The Ritual Era, cut and sewn to your measurements in our Mumbai studio.",
+        "Customise any piece from The Ritual Era: your size, length, sleeves or fabric, made just once in our Mumbai studio.",
       image: "/media/craft.jpg",
     }),
   }),
@@ -26,12 +26,25 @@ export const Route = createFileRoute("/_site/made-to-measure")({
 });
 
 const STEPS = [
-  ["Send your request", "Tell us the piece and whatever measurements you know."],
   [
-    "We confirm together",
-    "Our studio calls or WhatsApps you to go over measurements, fabric, price and timeline.",
+    "Tell us",
+    "The piece you love (or one that found its home), the change you'd like, and whatever measurements you know.",
   ],
-  ["Made for you", "Once you confirm, your piece is cut and sewn in our Mumbai studio."],
+  [
+    "We sketch and confirm",
+    "Our studio calls or WhatsApps you to go over the design, measurements, fabric, price and timeline.",
+  ],
+  [
+    "We make it, just once",
+    "Once you confirm, your piece is cut and stitched by hand in our Mumbai studio, for you alone.",
+  ],
+] as const;
+
+const CHANGES = [
+  ["Your size", "Any piece, cut to your measurements"],
+  ["Length", "A longer hem, a cropped top, a midi instead of a mini"],
+  ["Sleeves", "Full, three-quarter, short or none"],
+  ["Fabric", "A design you love, in another fabric or colour"],
 ] as const;
 
 function MadeToMeasurePage() {
@@ -42,12 +55,20 @@ function MadeToMeasurePage() {
         <header>
           <p className="eyebrow mb-3">The Ritual Era</p>
           <h1 className="font-display text-4xl leading-tight text-ink sm:text-5xl">
-            Made to your <em className="font-normal italic text-ritual">measure</em>
+            Made for <em className="font-normal italic text-ritual">you</em>
           </h1>
           <p className="mt-5 text-sm font-light leading-relaxed text-washed">
-            Every piece is designed and made in-house, so any of them can be cut to your
-            measurements. A longer sleeve, a different length, a fit that's simply yours.
+            We make every design only once, and we're happy to make it once more, just for you. Tell
+            us what you'd like changed and we'll do our best to make it exactly as you wish.
           </p>
+          <ul className="mt-8 grid grid-cols-2 gap-px border border-border bg-border">
+            {CHANGES.map(([title, text]) => (
+              <li key={title} className="bg-ivory p-4">
+                <p className="font-display text-lg text-ink">{title}</p>
+                <p className="mt-1 text-xs font-light leading-relaxed text-washed">{text}</p>
+              </li>
+            ))}
+          </ul>
           <StitchDivider className="my-10 max-w-xs" />
           <ol className="space-y-7">
             {STEPS.map(([title, text], i) => (
@@ -63,14 +84,14 @@ function MadeToMeasurePage() {
             ))}
           </ol>
           <p className="mt-10 text-xs font-light leading-relaxed text-taupe">
-            Made-to-measure pieces are made specially for you, so they can't be exchanged or
-            refunded except for manufacturing defects.
+            Customised pieces are made specially for you, so they can't be exchanged or refunded
+            except for manufacturing defects.
           </p>
         </header>
 
         <section aria-labelledby="mtm-form-title">
           <h2 id="mtm-form-title" className="mb-6 font-display text-2xl text-ink">
-            Request a piece
+            Tell us what you'd like
           </h2>
           <MtmForm productSlug={product?.slug} productName={product?.name} />
         </section>
