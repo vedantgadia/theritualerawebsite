@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useBag } from "@/lib/cart";
+import { bagPromise, useBag } from "@/lib/cart";
 import { formatINR } from "@/lib/format";
 import { getSettings } from "@/lib/shop.functions";
 import { CheckoutButton } from "@/components/site/checkout-button";
@@ -148,7 +148,7 @@ export function CartDrawer() {
                   : `${formatINR(shippingFee)} shipping · add ${formatINR(remaining)} for free shipping`}
               </p>
               <p className="mt-3 font-script text-2xl leading-none text-ritual">
-                You own the only one.
+                {bagPromise(bag.items).short}
               </p>
               <CheckoutButton className="mt-4 flex h-12 w-full items-center justify-center rounded-[2px] bg-primary font-sans text-sm font-medium text-primary-foreground transition-colors hover:bg-[#2a4a76]" />
               <Link

@@ -2,7 +2,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { getCollections, getProductBySlug, getRelatedProducts } from "@/lib/shop.functions";
 import { formatINR } from "@/lib/format";
-import { oneOfOneLabel } from "@/lib/catalog";
+import { availabilityLabel, oneOfOneLabel } from "@/lib/catalog";
 import { useBag } from "@/lib/cart";
 import { Accordion, Badge, Button, Sheet } from "@/components/ui/brand";
 import { ProductCard } from "@/components/site/product-card";
@@ -74,6 +74,7 @@ function ProductPage() {
       size,
       image: product.images[0] ?? "",
       quantity: 1,
+      madeToOrder: product.madeToOrder,
     });
   }
 
@@ -158,7 +159,7 @@ function ProductPage() {
           <div className="flex flex-wrap gap-1.5">
             {product.isNew && <Badge tone="ink">New</Badge>}
             {product.limitedEdition && <Badge tone="gold">Limited Edition</Badge>}
-            {totalStock > 0 && <Badge tone="gold">{oneOfOneLabel(product.sizes)}</Badge>}
+            {totalStock > 0 && <Badge tone="gold">{availabilityLabel(product)}</Badge>}
             {totalStock === 0 && <Badge tone="ink">Found her home</Badge>}
           </div>
           <h1 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
@@ -172,11 +173,13 @@ function ProductPage() {
             <span className="ml-2 text-xs font-light text-taupe">Inclusive of all taxes</span>
           </p>
           <p className="mt-3 border-l-2 border-gold pl-3 text-[13px] font-light leading-relaxed text-deep-denim">
-            {totalStock === 0
-              ? "This piece was one of one, and it has found its home. We can make something like it for you."
-              : oneOfOneLabel(product.sizes) === "1 of 1"
-                ? "This piece is one of one. Once it finds its home, it's gone for good."
-                : "We made a single piece in each size. Once one finds its home, it's gone for good."}
+            {product.madeToOrder
+              ? "We make this piece for you once you order it, cut and stitched by hand in our Mumbai studio. Tap Customise to share your measurements or ask about the fit."
+              : totalStock === 0
+                ? "This piece was one of one, and it has found its home. We can make something like it for you."
+                : oneOfOneLabel(product.sizes) === "1 of 1"
+                  ? "This piece is one of one. Once it finds its home, it's gone for good."
+                  : "We made a single piece in each size. Once one finds its home, it's gone for good."}
           </p>
 
           <p className="mt-6 text-sm font-light leading-relaxed text-deep-denim">
@@ -234,14 +237,18 @@ function ProductPage() {
           <ul className="mt-6 grid grid-cols-3 gap-2 text-center font-sans text-xs text-taupe">
             <li className="border border-border px-2 py-3">Made in Mumbai</li>
             <li className="border border-border px-2 py-3">Free shipping over ₹5,000</li>
-            <li className="border border-border px-2 py-3">One of one</li>
+            <li className="border border-border px-2 py-3">
+              {product.madeToOrder ? "Made for you" : "One of one"}
+            </li>
           </ul>
 
           <div className="mt-6 border-l-2 border-sand pl-5">
             <p className="font-script text-3xl leading-none text-ritual">made with care</p>
             <p className="mt-2 text-sm leading-relaxed text-deep-denim">
-              Cut and stitched once, in our Mumbai studio, never mass-produced. Not sure about the
-              size, the fit or the fabric? Ask us; we're happy to help.
+              {product.madeToOrder
+                ? "Cut and stitched for you in our Mumbai studio, never mass-produced."
+                : "Cut and stitched once, in our Mumbai studio, never mass-produced."}{" "}
+              Not sure about the size, the fit or the fabric? Ask us; we're happy to help.
             </p>
             <a
               href={whatsappLink(`Hi! I have a question about the ${product.name}.`)}

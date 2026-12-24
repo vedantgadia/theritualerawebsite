@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterCatalog, type ProductDetail } from "@/lib/catalog";
+import { availabilityLabel, filterCatalog, type ProductDetail } from "@/lib/catalog";
 import { resolveBagLines } from "@/lib/checkout";
 import { CATEGORIES, COLLECTIONS, MOCK_PRODUCTS } from "@/lib/mock-catalog";
 import { collectionInputs, productSetInput } from "@/lib/shopify/import-payload";
@@ -247,5 +247,26 @@ describe("Storefront client (Shopify responses simulated)", () => {
       delete process.env["SHOPIFY_STORE_DOMAIN"];
       delete process.env["SHOPIFY_STOREFRONT_PRIVATE_TOKEN"];
     }
+  });
+});
+
+describe("made-to-order pieces", () => {
+  it("are flagged from the tag and stay in stock at 0 quantity", () => {
+    const node = asStorefrontNode(MOCK_PRODUCTS[0]!, 0);
+    node.tags = [...node.tags, "made-to-order"];
+    node.variants.nodes.forEach((v) => {
+      v.quantityAvailable = 0;
+      v.availableForSale = true;
+    });
+    const p = mapProduct(node);
+    expect(p.madeToOrder).toBe(true);
+    expect(p.sizes.every((s) => s.stock > 0)).toBe(true);
+    expect(availabilityLabel(p)).toBe("Made to order");
+  });
+
+  it("keep one-of-one wording for ready pieces", () => {
+    const p = mapProduct(asStorefrontNode(MOCK_PRODUCTS[0]!, 0));
+    expect(p.madeToOrder).toBe(false);
+    expect(availabilityLabel(p)).not.toBe("Made to order");
   });
 });

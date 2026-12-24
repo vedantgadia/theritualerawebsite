@@ -23,6 +23,8 @@ export interface CatalogProduct {
   compareAtPrice: number | null;
   images: string[];
   limitedEdition: boolean;
+  /** Made for the customer once ordered, so it is not one of one and never sells out. */
+  madeToOrder: boolean;
   featured: boolean;
   categoryName: string | null;
   categorySlug: string | null;
@@ -94,6 +96,11 @@ export const SHIPPING_RETURNS =
 export function oneOfOneLabel(sizes: SizeStock[]): string {
   const left = sizes.filter((s) => s.stock > 0).length;
   return left > 1 ? "One per size" : "1 of 1";
+}
+
+/* Badge text for an in-stock piece, made-to-order pieces included. */
+export function availabilityLabel(p: Pick<CatalogProduct, "sizes" | "madeToOrder">): string {
+  return p.madeToOrder ? "Made to order" : oneOfOneLabel(p.sizes);
 }
 
 export const sizeOrder = (size: string) => {

@@ -1145,6 +1145,7 @@ export const MOCK_PRODUCTS: ProductDetail[] = PRODUCTS.map((p, i) => ({
   compareAtPrice: p.compareAtPrice ?? null,
   images: imagesFor(p),
   limitedEdition: !!p.limited,
+  madeToOrder: false,
   featured: !!p.featured,
   categoryName: categoryName(p.category),
   categorySlug: p.category,

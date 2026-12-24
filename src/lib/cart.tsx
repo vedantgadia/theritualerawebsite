@@ -17,6 +17,8 @@ export interface BagItem {
   size: string;
   image: string;
   quantity: number;
+  /** Made after ordering, so not "the only one". Absent on bags saved before this existed. */
+  madeToOrder?: boolean;
 }
 
 interface BagContextValue {
@@ -150,4 +152,23 @@ export function useBag(): BagContextValue {
   const ctx = useContext(BagContext);
   if (!ctx) throw new Error("useBag must be used within BagProvider");
   return ctx;
+}
+
+/* Closing line for the bag: one-of-one pieces are "the only one"; made-to-order ones are made for you. */
+export function bagPromise(items: BagItem[]): { short: string; long: string } {
+  const mto = items.filter((i) => i.madeToOrder).length;
+  if (mto === 0)
+    return {
+      short: "You own the only one.",
+      long: "Every piece in your bag is one of one. Once you check out, you own the only one.",
+    };
+  if (mto === items.length)
+    return {
+      short: "Made just for you.",
+      long: "Every piece in your bag is made to order. We start making it for you once you check out.",
+    };
+  return {
+    short: "Made with care, for you.",
+    long: "Ready pieces in your bag are one of one. Made-to-order pieces are made for you once you check out.",
+  };
 }
