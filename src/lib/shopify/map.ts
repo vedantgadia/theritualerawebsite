@@ -16,6 +16,7 @@ import {
   SIZE_OPTION,
   TAG_FEATURED,
   TAG_LIMITED,
+  TAG_MADE_TO_ORDER,
   TAG_NEW,
   slugify,
 } from "./schema";
@@ -148,6 +149,7 @@ export function mapProduct(
   const tags = node.tags.map((t) => t.trim());
   const lower = tags.map((t) => t.toLowerCase());
   const variants = node.variants.nodes;
+  const madeToOrder = lower.includes(TAG_MADE_TO_ORDER);
 
   const sizes = variants
     .map((v) => ({
@@ -155,7 +157,8 @@ export function mapProduct(
         v.selectedOptions.find((o) => o.name.toLowerCase() === SIZE_OPTION.toLowerCase())?.value ??
         v.selectedOptions[0]?.value ??
         "One size",
-      stock: stockOf(v),
+      // Made to order keeps selling at 0 stock (Shopify "continue selling"), so go by availability.
+      stock: madeToOrder ? (v.availableForSale ? 99 : 0) : stockOf(v),
       variantId: v.id,
     }))
     .sort((a, b) => sizeOrder(a.size) - sizeOrder(b.size));
@@ -180,6 +183,7 @@ export function mapProduct(
     compareAtPrice: compareAt > price ? compareAt : null,
     images: node.images.nodes.map((i) => i.url),
     limitedEdition: lower.includes(TAG_LIMITED),
+    madeToOrder,
     featured: lower.includes(TAG_FEATURED),
     categoryName: primary ? (categoryNames.get(primary) ?? node.productType ?? null) : null,
     categorySlug: primary,

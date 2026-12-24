@@ -12,6 +12,7 @@ import {
   SIZE_OPTION,
   TAG_FEATURED,
   TAG_LIMITED,
+  TAG_MADE_TO_ORDER,
   TAG_NEW,
 } from "./schema";
 
@@ -33,6 +34,7 @@ export function productTags(p: ProductDetail): string[] {
     ...p.collections.map((c) => `${COLLECTION_TAG_PREFIX}${c}`),
     ...(p.isNew ? [TAG_NEW] : []),
     ...(p.limitedEdition ? [TAG_LIMITED] : []),
+    ...(p.madeToOrder ? [TAG_MADE_TO_ORDER] : []),
     ...(p.featured ? [TAG_FEATURED] : []),
   ];
 }

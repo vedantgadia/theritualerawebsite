@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useBag } from "@/lib/cart";
+import { bagPromise, useBag } from "@/lib/cart";
 import { formatINR } from "@/lib/format";
 import { getSettings } from "@/lib/shop.functions";
 import { CheckoutButton } from "@/components/site/checkout-button";
@@ -128,7 +128,7 @@ function CartPage() {
             </p>
           )}
           <p className="mt-5 border-l-2 border-gold pl-3 text-xs font-light leading-relaxed text-deep-denim">
-            Every piece in your bag is one of one. Once you check out, you own the only one.
+            {bagPromise(bag.items).long}
           </p>
           <CheckoutButton className="mt-6 flex h-12 w-full items-center justify-center rounded-[2px] bg-primary font-sans text-sm font-medium text-primary-foreground hover:bg-[#2a4a76]" />
           <Link

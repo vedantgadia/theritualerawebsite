@@ -41,6 +41,8 @@ export const COLLECTION_METAFIELDS = [
 export const TAG_NEW = "new";
 export const TAG_LIMITED = "limited-edition";
 export const TAG_FEATURED = "featured";
+/* Made after the order comes in: never sells out, so its variant keeps selling at 0 stock. */
+export const TAG_MADE_TO_ORDER = "made-to-order";
 export const CATEGORY_TAG_PREFIX = "category:";
 export const COLLECTION_TAG_PREFIX = "collection:";
 
