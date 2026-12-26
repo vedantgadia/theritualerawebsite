@@ -251,6 +251,16 @@ export function Footer() {
                 Facebook
               </a>
             </li>
+            <li>
+              <a
+                href="https://in.pinterest.com/theritualera/"
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm font-light text-washed transition-colors hover:text-ritual"
+              >
+                Pinterest
+              </a>
+            </li>
           </ul>
         </div>
       </div>
