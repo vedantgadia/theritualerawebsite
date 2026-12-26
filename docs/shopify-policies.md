@@ -42,9 +42,9 @@ We do not offer refunds for change of mind. We refund to your original payment m
 - you cancel your order before it has been dispatched; or
 - we are unable to fulfil your order.
 
-Approved refunds are processed within 5–7 working days.
+Approved refunds are processed within 5–7 working days. Your bank or card provider may take a few more days to show the amount in your account.
 
-_Working days are Monday to Saturday, excluding public holidays._ Your bank or card provider may take a few more days to show the amount in your account.
+_Working days are Monday to Saturday, excluding public holidays._
 
 ### Pieces that cannot be exchanged
 
