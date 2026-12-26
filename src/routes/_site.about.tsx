@@ -22,15 +22,20 @@ export const Route = createFileRoute("/_site/about")({
  * The two "Our story" photos come from pieces that are live and in stock right now,
  * so a piece that has sold never shows here. One top and one dress where possible.
  */
+/* Chosen hero pieces, shown first while they are live; the rest fill in automatically. */
+const PREFERRED_LOOKS = ["amaya-shirt", "daisy-shirt"];
+
 function pickLooks(products: CatalogProduct[]): CatalogProduct[] {
   const live = products.filter((p) => p.images[0] && p.sizes.some((s) => s.stock > 0));
-  const picks: CatalogProduct[] = [];
+  const preferred = PREFERRED_LOOKS.map((slug) => live.find((p) => p.slug === slug)).find(Boolean);
+  const picks: CatalogProduct[] = preferred ? [preferred] : [];
   for (const cat of ["tops-shirts", "dresses"]) {
+    if (picks.some((x) => x.categorySlugs.includes(cat))) continue;
     const p = live.find((x) => x.categorySlugs.includes(cat) && !picks.includes(x));
     if (p) picks.push(p);
   }
   for (const p of live) if (picks.length < 2 && !picks.includes(p)) picks.push(p);
-  return picks;
+  return picks.slice(0, 2);
 }
 
 const PILLARS = [
