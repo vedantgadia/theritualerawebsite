@@ -41,6 +41,10 @@ export const Route = createFileRoute("/_site/")({
 
 /* Hero slideshow: chosen live pieces with a full look and a detail shot. Sold pieces drop out. */
 const HERO_LOOKS = [
+  "neon-tunic",
+  "yang-top",
+  "cherry-on-top",
+  "asymmetrical-denim-top",
   "amaya-shirt",
   "elara-dress",
   "caramel-top",
