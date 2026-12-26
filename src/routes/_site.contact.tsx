@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_site/contact")({
     meta: seo({
       title: "Contact",
       description:
-        "Write to The Ritual Era studio in Mumbai: WhatsApp +91 97697 28791, email info@theritualera.com, 10am–7pm.",
+        "Write to The Ritual Era studio in Mumbai: WhatsApp +91 97697 28791, email info@theritualera.com, Monday to Saturday, 10am–7pm.",
     }),
   }),
   component: ContactPage,
@@ -52,7 +52,9 @@ function ContactPage() {
             </a>
           </ContactItem>
           <ContactItem label="Studio">Mumbai, India</ContactItem>
-          <ContactItem label="Hours">10am–7pm, closed on public holidays</ContactItem>
+          <ContactItem label="Hours">
+            Monday to Saturday, 10am–7pm. Closed on Sundays and public holidays
+          </ContactItem>
           <div className="border-t border-border pt-8">
             <p className="font-display text-xl text-ink">Made for you</p>
             <p className="mt-2 text-sm font-light leading-relaxed text-washed">
