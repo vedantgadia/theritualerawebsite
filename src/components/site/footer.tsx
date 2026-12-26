@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { getCategories } from "@/lib/shop.functions";
-import { useQuery } from "@tanstack/react-query";
 import { Logo } from "@/components/site/motion";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  PinterestIcon,
+  WhatsAppIcon,
+} from "@/components/site/social-icons";
 
 function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -25,7 +29,7 @@ function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={submit} className="flex max-w-sm" noValidate>
+    <form onSubmit={submit} className="flex w-full max-w-sm" noValidate>
       <input
         type="email"
         value={email}
@@ -35,11 +39,11 @@ function NewsletterForm() {
         }}
         placeholder="Your email address"
         aria-label="Email address"
-        className="h-11 w-full rounded-none border border-ink/20 border-r-0 bg-ivory/80 px-3 text-sm font-light text-ink placeholder:text-taupe/60 focus:border-ritual focus:outline-none"
+        className="h-10 w-full rounded-none border border-ink/20 border-r-0 bg-ivory/80 px-3 text-sm font-light text-ink placeholder:text-taupe/60 focus:border-ritual focus:outline-none"
       />
       <button
         type="submit"
-        className="h-11 whitespace-nowrap rounded-none bg-ritual px-5 font-sans text-[13px] font-medium text-ivory transition-colors hover:bg-[#2a4a76]"
+        className="h-10 whitespace-nowrap rounded-none bg-ritual px-5 font-sans text-[13px] font-medium text-ivory transition-colors hover:bg-[#2a4a76]"
       >
         Subscribe
       </button>
@@ -48,227 +52,106 @@ function NewsletterForm() {
   );
 }
 
+const linkClass = "text-[13px] font-light text-washed transition-colors hover:text-ritual";
+
+const SOCIALS = [
+  { label: "Instagram", href: "https://instagram.com/theritualera", Icon: InstagramIcon },
+  { label: "Facebook", href: "https://facebook.com/theritualera.official", Icon: FacebookIcon },
+  { label: "Pinterest", href: "https://in.pinterest.com/theritualera/", Icon: PinterestIcon },
+  { label: "WhatsApp", href: "https://wa.me/919769728791", Icon: WhatsAppIcon },
+];
+
+const COLUMNS: { title: string; links: { to: string; label: string }[] }[] = [
+  {
+    title: "Shop",
+    links: [
+      { to: "/new-arrivals", label: "New arrivals" },
+      { to: "/bestsellers", label: "Bestsellers" },
+      { to: "/collections", label: "Collections" },
+      { to: "/shop", label: "All clothing" },
+      { to: "/style-notes", label: "Style notes" },
+    ],
+  },
+  {
+    title: "Help",
+    links: [
+      { to: "/track-order", label: "Track your order" },
+      { to: "/contact", label: "Contact us" },
+      { to: "/made-to-measure", label: "Made for you" },
+      { to: "/about", label: "About the label" },
+      { to: "/pop-ups", label: "Pop-ups & events" },
+    ],
+  },
+  {
+    title: "Policies",
+    links: [
+      { to: "/shipping-policy", label: "Shipping" },
+      { to: "/returns-policy", label: "Returns & exchange" },
+      { to: "/privacy-policy", label: "Privacy" },
+      { to: "/terms", label: "Terms & conditions" },
+    ],
+  },
+];
+
 export function Footer() {
-  const { data: categories } = useQuery({
-    queryKey: ["footer-categories"],
-    queryFn: () => getCategories(),
-  });
-
   return (
-    <footer className="border-t border-border">
-      <div className="stitch-lattice">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-8 md:grid-cols-[1fr_1fr] md:py-20">
-          <div className="text-center md:text-left">
-            <Logo className="mx-auto h-auto w-64 sm:w-80 md:mx-0" />
-          </div>
-          <div className="mx-auto w-full max-w-md md:ml-auto md:mr-0">
-            <p className="font-display text-2xl text-ink sm:text-3xl">
-              Letters from the <em className="font-normal italic text-ritual">studio</em>
-            </p>
-            <p className="mt-2 text-sm font-light leading-relaxed text-deep-denim">
-              New collections, pop-ups and the occasional story behind a stitch. No noise, we
-              promise.
-            </p>
-            <div className="mt-5">
-              <NewsletterForm />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="mx-auto grid max-w-7xl gap-12 bg-ivory px-4 py-16 sm:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="border-t border-border bg-ivory">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1.3fr_0.7fr_0.8fr_0.8fr_1.4fr] lg:gap-8">
         <div>
-          <p className="eyebrow mb-4">The Ritual Era</p>
-          <p className="max-w-xs text-sm font-light leading-relaxed text-washed">
-            Elevated everyday silhouettes, designed and made in-house in Mumbai. Denim, reimagined
-            through Indian textiles.
+          <Logo className="h-auto w-36" />
+          <p className="mt-4 max-w-xs text-[13px] font-light leading-relaxed text-washed">
+            Elevated everyday silhouettes, designed and made in-house in Mumbai.
           </p>
-          <a
-            href="https://wa.me/919769728791"
-            target="_blank"
-            rel="noreferrer"
-            className="mt-5 inline-block text-sm text-ritual underline underline-offset-4"
-          >
-            WhatsApp +91 97697 28791
-          </a>
-        </div>
-
-        <div>
-          <p className="eyebrow mb-4">Shop</p>
-          <ul className="space-y-2.5">
-            <li>
-              <Link
-                to="/new-arrivals"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                New arrivals
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/bestsellers"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Bestsellers
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/collections"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Collections
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/style-notes"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Style notes
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/shop"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                All clothing
-              </Link>
-            </li>
-            {(categories ?? []).map((c) => (
-              <li key={c.id}>
-                <Link
-                  to="/shop/$category"
-                  params={{ category: c.slug }}
-                  className="text-sm font-light text-washed transition-colors hover:text-ritual"
+          <ul className="mt-5 flex gap-2">
+            {SOCIALS.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-ink transition-colors hover:border-ritual hover:bg-ritual hover:text-ivory"
                 >
-                  {c.name}
-                </Link>
+                  <Icon className="h-4 w-4" />
+                </a>
               </li>
             ))}
           </ul>
         </div>
 
-        <div>
-          <p className="eyebrow mb-4">Care</p>
-          <ul className="space-y-2.5">
-            <li>
-              <Link
-                to="/track-order"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Track your order
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/contact"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Contact us
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/made-to-measure"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Made for you
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/about"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                About the label
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/pop-ups"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Pop-ups & events
-              </Link>
-            </li>
-          </ul>
+        <div className="grid grid-cols-3 gap-6 lg:contents">
+          {COLUMNS.map((col) => (
+            <div key={col.title}>
+              <p className="eyebrow mb-3">{col.title}</p>
+              <ul className="space-y-2">
+                {col.links.map((l) => (
+                  <li key={l.to}>
+                    <Link to={l.to} className={linkClass}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         <div>
-          <p className="eyebrow mb-4">The fine print</p>
-          <ul className="space-y-2.5">
-            <li>
-              <Link
-                to="/shipping-policy"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Shipping policy
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/returns-policy"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Returns & exchange
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/privacy-policy"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Privacy policy
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/terms"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Terms & conditions
-              </Link>
-            </li>
-            <li className="pt-2">
-              <a
-                href="https://instagram.com/theritualera"
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Instagram: @theritualera
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://facebook.com/theritualera.official"
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Facebook
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://in.pinterest.com/theritualera/"
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm font-light text-washed transition-colors hover:text-ritual"
-              >
-                Pinterest
-              </a>
-            </li>
-          </ul>
+          <p className="font-display text-xl text-ink">
+            Letters from the <em className="font-normal italic text-ritual">studio</em>
+          </p>
+          <p className="mb-4 mt-1.5 text-[13px] font-light leading-relaxed text-washed">
+            New pieces, pop-ups and the story behind a stitch. No noise.
+          </p>
+          <NewsletterForm />
         </div>
       </div>
 
-      <div className="border-t border-border/60 bg-ivory">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center sm:flex-row sm:px-8 sm:text-left">
-          <p className="font-sans text-[13px] text-taupe">© The Ritual Era · Mumbai, India</p>
-          <p className="font-sans text-[13px] text-taupe">
+      <div className="border-t border-border/60">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1 px-4 pb-20 pt-4 text-center sm:flex-row sm:pb-4 sm:px-8 sm:text-left">
+          <p className="font-sans text-xs text-taupe">© The Ritual Era · Mumbai, India</p>
+          <p className="font-sans text-xs text-taupe">
             We don't design for a season. We design beyond it.
           </p>
         </div>
