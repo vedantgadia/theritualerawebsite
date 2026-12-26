@@ -11,8 +11,8 @@ export const Route = createFileRoute("/_site/style-notes")({
     meta: seo({
       title: "Style Notes",
       description:
-        "Styling tips from The Ritual Era: how to wear denim, crochet, ajrakh, linen and co-ords, plus care notes for every fabric.",
-      image: "/media/products/editorial-3.webp",
+        "Style Notes from The Ritual Era: one piece, many ways to wear it. Styling tricks to wear each piece with skirts, dresses, shirts and more.",
+      image: "/media/founder-priyanka.webp",
     }),
   }),
   loader: () => getCatalog({ data: {} }),
@@ -23,6 +23,17 @@ function StyleNotes() {
   const catalog = Route.useLoaderData();
   const ref = useReveal();
   const bySlug = new Map(catalog.map((p) => [p.slug, p]));
+  const live = (slug: string) => {
+    const p = bySlug.get(slug);
+    return p && p.images[0] && p.sizes.some((s) => s.stock > 0) ? p : undefined;
+  };
+  // A piece that has sold or is hidden drops off the page.
+  const notes = STYLE_NOTES.flatMap((note) => {
+    const piece = live(note.piece);
+    if (!piece) return [];
+    const pairs = note.pairWith.map(live).filter((p): p is CatalogProduct => !!p);
+    return [{ note, piece, pairs }];
+  });
 
   return (
     <div ref={ref as React.RefObject<HTMLDivElement>}>
@@ -33,28 +44,28 @@ function StyleNotes() {
             className="rise-in mt-4 max-w-3xl font-display text-5xl leading-[1.02] text-ritual sm:text-7xl"
             style={{ animationDelay: "0.12s" }}
           >
-            How we <em className="font-normal italic">wear</em> it
+            One piece, <em className="font-normal italic">many ways</em>
           </h1>
           <p
             className="rise-in mt-5 max-w-xl text-[15px] font-light leading-relaxed text-deep-denim"
             style={{ animationDelay: "0.24s" }}
           >
-            Small styling rituals from our studio: ways to wear each piece more often, and love it
-            for longer.
+            Our pieces are made to be worn often. Here's how we style each one: with a skirt, over a
+            dress, on a shirt, and more, so one piece works across your whole wardrobe.
           </p>
           <nav
             aria-label="Style notes"
             className="rise-in -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
             style={{ animationDelay: "0.36s" }}
           >
-            {STYLE_NOTES.map((n, i) => (
+            {notes.map(({ note: n, piece }, i) => (
               <a
-                key={n.slug}
-                href={`#${n.slug}`}
+                key={n.piece}
+                href={`#${n.piece}`}
                 className="whitespace-nowrap rounded-[2px] border border-ink/15 bg-ivory/70 px-4 py-2 font-sans text-[13px] font-medium text-ink/80 transition-colors hover:border-ritual hover:bg-ritual hover:text-ivory"
               >
                 <span className="mr-2 text-taupe">{String(i + 1).padStart(2, "0")}</span>
-                {n.title}
+                {piece.name}
               </a>
             ))}
             <a
@@ -67,13 +78,8 @@ function StyleNotes() {
         </div>
       </header>
 
-      {STYLE_NOTES.map((note, i) => (
-        <Story
-          key={note.slug}
-          note={note}
-          index={i}
-          products={note.products.map((s) => bySlug.get(s)).filter((p): p is CatalogProduct => !!p)}
-        />
+      {notes.map(({ note, piece, pairs }, i) => (
+        <Story key={note.piece} note={note} piece={piece} index={i} pairs={pairs} />
       ))}
 
       {/* Care */}
@@ -125,58 +131,71 @@ function StyleNotes() {
 
 function Story({
   note,
+  piece,
   index,
-  products,
+  pairs,
 }: {
   note: StyleNote;
+  piece: CatalogProduct;
   index: number;
-  products: CatalogProduct[];
+  pairs: CatalogProduct[];
 }) {
   const flip = index % 2 === 1;
+  const detail = piece.images[1];
   return (
     <section
-      id={note.slug}
+      id={note.piece}
       className={`scroll-mt-24 border-b border-border ${flip ? "bg-sand/25" : "bg-ivory"}`}
     >
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-20">
-        {/* Imagery: the look, with a drifting close-up */}
-        <div className={`relative pb-12 lg:sticky lg:top-24 ${flip ? "lg:order-2" : ""}`}>
-          <div className="reveal-img">
+        {/* The piece, with a close-up when there is a second photo */}
+        <div
+          className={`relative lg:sticky lg:top-24 ${detail ? "pb-12" : ""} ${flip ? "lg:order-2" : ""}`}
+        >
+          <Link
+            to="/product/$slug"
+            params={{ slug: piece.slug }}
+            aria-label={`View ${piece.name}`}
+            className="reveal-img block"
+          >
             <div
-              className={`aspect-[4/5] w-[86%] overflow-hidden bg-sand/40 ${flip ? "ml-auto" : ""}`}
+              className={`aspect-[4/5] overflow-hidden bg-sand/40 ${detail ? "w-[86%]" : "w-full"} ${flip ? "ml-auto" : ""}`}
             >
               <img
-                src={note.image}
-                alt={note.title}
+                src={piece.images[0]}
+                alt={piece.name}
                 loading={index === 0 ? "eager" : "lazy"}
                 className="h-full w-full object-cover"
               />
             </div>
-          </div>
-          <Parallax
-            speed={0.1}
-            className={`absolute bottom-0 w-[38%] ${flip ? "left-0" : "right-0"}`}
-          >
-            <div className="aspect-[4/5] overflow-hidden border-[6px] border-ivory bg-sand/40 shadow-[0_24px_50px_-24px_rgba(15,34,51,0.4)]">
-              <img
-                src={note.detail}
-                alt=""
-                aria-hidden
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </Parallax>
+          </Link>
+          {detail && (
+            <Parallax
+              speed={0.1}
+              className={`absolute bottom-0 w-[38%] ${flip ? "left-0" : "right-0"}`}
+            >
+              <div className="aspect-[4/5] overflow-hidden border-[6px] border-ivory bg-sand/40 shadow-[0_24px_50px_-24px_rgba(15,34,51,0.4)]">
+                <img
+                  src={detail}
+                  alt=""
+                  aria-hidden
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </Parallax>
+          )}
         </div>
 
-        {/* Notes */}
+        {/* Ways to wear it */}
         <div className={flip ? "lg:order-1" : ""}>
           <div className="reveal">
             <p className="font-sans text-sm font-medium text-taupe">
               Note {String(index + 1).padStart(2, "0")} · {note.kicker}
             </p>
             <h2 className="mt-4 font-display text-4xl leading-[1.08] text-ink sm:text-5xl">
-              {note.title}
+              {note.ways.length} ways to wear the{" "}
+              <em className="font-normal italic text-ritual">{piece.name}</em>
             </h2>
             <p className="mt-5 text-[15px] font-light leading-relaxed text-deep-denim">
               {note.intro}
@@ -184,7 +203,7 @@ function Story({
           </div>
 
           <ol className="mt-10 space-y-7">
-            {note.tips.map((t, i) => (
+            {note.ways.map((t, i) => (
               <li
                 key={t.title}
                 className="reveal flex gap-5"
@@ -201,13 +220,23 @@ function Story({
             ))}
           </ol>
 
-          {products.length > 0 && (
+          <div className="reveal mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              to="/product/$slug"
+              params={{ slug: piece.slug }}
+              className="inline-flex h-12 items-center justify-center rounded-[2px] bg-primary px-8 font-sans text-sm font-medium text-primary-foreground transition-colors hover:bg-[#2a4a76]"
+            >
+              Shop the {piece.name} · {formatINR(piece.price)}
+            </Link>
+          </div>
+
+          {pairs.length > 0 && (
             <div className="reveal mt-12">
               <p className="eyebrow mb-4 border-b border-dashed border-taupe/30 pb-3">
-                Shop the look
+                Wear it with
               </p>
-              <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
-                {products.map((p) => (
+              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3">
+                {pairs.map((p) => (
                   <Link
                     key={p.id}
                     to="/product/$slug"

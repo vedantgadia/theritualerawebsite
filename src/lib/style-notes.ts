@@ -1,167 +1,143 @@
-/* Styling stories for the Style Notes page. Copy is written in the brand voice; edit freely. */
+/*
+ * Style Notes: one piece, many ways to wear it. To rotate the page, edit this list:
+ * `piece` is the product's handle in Shopify (the end of its /product/ link). Photos,
+ * name and price come from Shopify, and a piece that is sold or hidden drops off the page.
+ * `pairWith` lists other pieces (handles) shown under "Wear it with".
+ */
 
 export interface StyleNote {
-  slug: string;
-  title: string;
+  piece: string;
   kicker: string;
   intro: string;
-  image: string;
-  detail: string;
-  tips: { title: string; body: string }[];
-  products: string[];
+  ways: { title: string; body: string }[];
+  pairWith: string[];
 }
-
-const img = (slug: string) => `/media/products/${slug}.webp`;
 
 export const STYLE_NOTES: StyleNote[] = [
   {
-    slug: "one-shirt-three-moods",
-    title: "One denim shirt, three moods",
-    kicker: "Desk · Weekend · Evening",
+    piece: "bibb-top",
+    kicker: "One bib, four looks",
     intro:
-      "A good denim shirt is the hardest-working piece in a wardrobe. Here's how we take the Striped Denim Shirt from a 9am meeting to a late dinner.",
-    image: img("striped-denim-shirt"),
-    detail: img("striped-denim-shirt-detail"),
-    tips: [
+      "A lace bib that ties at the sides, so it sits over almost anything. Think of it as a layer, not just a top: it changes whatever you wear underneath.",
+    ways: [
       {
-        title: "For the desk",
-        body: "Tuck it fully into ivory linen trousers, button the cuffs and add loafers. Crisp, but never stiff.",
+        title: "Over a crisp shirt",
+        body: "Layer it over a white or pale blue shirt with the collar out and the sleeves rolled. Add straight trousers for the office.",
       },
       {
-        title: "For the weekend",
-        body: "Push the sleeves up, half-tuck into wide-leg jeans and let the pinstripe panel do the talking.",
+        title: "Over a slip or summer dress",
+        body: "Tie it over a plain midi dress to give it a new neckline and a defined waist. Our Tranquil Dress works beautifully.",
       },
       {
-        title: "For the evening",
-        body: "Wear it open over a slip dress or black trousers, with gold hoops and a heeled mule.",
+        title: "With a skirt",
+        body: "Wear it on its own or over a fitted tank, tucked into a satin or pleated midi skirt, with flats or block heels.",
+      },
+      {
+        title: "Over a tee and jeans",
+        body: "Throw it over a white tee with wide-leg denim and sneakers. Tie it loose for an easy weekend look.",
       },
     ],
-    products: ["striped-denim-shirt", "dune-shirt", "scout-shirt", "flare-shirt"],
+    pairWith: ["tranquil-dress", "dawn-top"],
   },
   {
-    slug: "crochet-every-day",
-    title: "Crochet, worn every day",
-    kicker: "Texture without the fuss",
+    piece: "tranquil-dress",
+    kicker: "A dress that layers",
     intro:
-      "Crochet isn't just for holidays. Set against crisp cotton, it becomes the detail that quietly lifts an everyday look.",
-    image: img("amaya-shirt"),
-    detail: img("amaya-shirt-detail"),
-    tips: [
+      "A white cotton eyelet dress with a soft tiered hem. Wear it as it is on warm days, then treat it as a base and build on it.",
+    ways: [
       {
-        title: "Let it be the only texture",
-        body: "Keep everything else smooth, with plain trousers and simple shoes, so the crochet stays the focus.",
+        title: "Just as it is",
+        body: "Flat sandals, a woven bag and small gold earrings. Nothing else needed for a summer lunch.",
       },
       {
-        title: "Frame it with something dark",
-        body: "Chocolate or dark-rinse bottoms make ivory and caramel crochet glow.",
+        title: "Under a bib",
+        body: "Tie a lace or crochet bib over it, like the Bibb Top or Dawn Top, for colour and texture at the neckline.",
       },
       {
-        title: "Layer the bibs",
-        body: "Our bib tops sit beautifully over a white tee or a fine slip. Tie them loose for ease, snug for shape.",
+        title: "With a shirt thrown on",
+        body: "Wear an embroidered shirt open over it, or knot it at the waist, for cooler evenings and a more polished look.",
+      },
+      {
+        title: "Belted",
+        body: "Add a thin tan belt to shape the waist and lift the hem slightly. Pair it with mules for an evening out.",
       },
     ],
-    products: ["amaya-shirt", "mocha-shirt", "sienna-top", "bibb-top"],
+    pairWith: ["flora-shirt", "bibb-top", "dawn-top"],
   },
   {
-    slug: "denim-on-denim",
-    title: "Denim on denim, done softly",
-    kicker: "The double-denim rule book",
+    piece: "berry-top",
+    kicker: "Top, shirt or light layer",
     intro:
-      "Double denim works when it feels considered. Play with washes, add warmth at the edges, and keep the silhouette easy.",
-    image: "/media/products/editorial-3.webp",
-    detail: img("feather-co-ord-set-detail"),
-    tips: [
+      "A striped linen top with a plum yoke and roll-up sleeves. The buttons down the front give you more ways to wear it than you'd think.",
+    ways: [
       {
-        title: "Mix your washes",
-        body: "Mid-indigo with dark rinse reads intentional; identical blues read like a uniform.",
+        title: "Tucked into a skirt",
+        body: "Half-tuck it into a denim or ivory midi skirt and roll the sleeves to the elbow.",
       },
       {
-        title: "Break it up near the face",
-        body: "An ecru tee, a pale scarf or pearl studs keep head-to-toe indigo from feeling heavy.",
+        title: "Open over a dress",
+        body: "Leave it unbuttoned over a slip or plain cotton dress, as a light jacket for the evening.",
       },
       {
-        title: "Warm the edges",
-        body: "Tan sandals and a woven or leather bag bring the whole look back to earth.",
+        title: "Knotted at the waist",
+        body: "Tie the front hem over high-waisted trousers or a long skirt for a more cropped shape.",
+      },
+      {
+        title: "With linen trousers",
+        body: "Wear it loose over ivory linen trousers with flats. Easy, breathable, and smart enough for work.",
       },
     ],
-    products: [
-      "feather-co-ord-set",
-      "air-balloon-dress",
-      "long-pocket-shirt-jacket",
-      "cherie-pie-top",
-    ],
+    pairWith: ["tranquil-dress"],
   },
   {
-    slug: "co-ords-apart",
-    title: "Co-ords, worn apart",
-    kicker: "Two pieces, many looks",
+    piece: "flora-shirt",
+    kicker: "The shirt that does everything",
     intro:
-      "A co-ord is really two wardrobe staples that happen to match. Wear them together when you want ease, and apart when you want range.",
-    image: img("bloom-co-ord"),
-    detail: img("bloom-co-ord-detail"),
-    tips: [
+      "A navy shirt scattered with hand-embroidered flowers. Dark enough to anchor a light outfit, pretty enough to wear on its own.",
+    ways: [
       {
-        title: "The top, alone",
-        body: "With white jeans or a denim skirt, a printed co-ord top becomes a weekend statement.",
+        title: "As an overshirt",
+        body: "Wear it open over a white dress or a tank and trousers. The embroidery frames the face.",
       },
       {
-        title: "The trousers, alone",
-        body: "Anchor them with a crisp white shirt or a fitted black tank for the office.",
+        title: "Tucked into a skirt",
+        body: "Front-tuck it into a pleated or tiered skirt in ivory or blush for a softer look.",
       },
       {
-        title: "Together, two ways",
-        body: "Flat sandals and a tote for day; swap to mules and a small bag after dark.",
+        title: "Tied over a dress",
+        body: "Knot it at the waist over a midi dress, like the Tranquil Dress, for an instant new silhouette.",
+      },
+      {
+        title: "With white trousers",
+        body: "Navy and white, sleeves pushed up, loafers. A clean look for work or the weekend.",
       },
     ],
-    products: ["bloom-co-ord", "linear-co-ord", "linen-co-ord", "green-co-ord"],
+    pairWith: ["tranquil-dress"],
   },
   {
-    slug: "ajrakh-for-the-city",
-    title: "Ajrakh for the city",
-    kicker: "Heritage print, modern frame",
+    piece: "dawn-top",
+    kicker: "Crochet, layered your way",
     intro:
-      "Hand-block ajrakh carries centuries of craft. We like it best with clean lines and calm colours that let the print breathe.",
-    image: img("ajrakh-jacket"),
-    detail: img("ajrakh-jacket-detail"),
-    tips: [
+      "A powder-blue crochet layer with a collar and side ties, in free size. It turns a plain base into something special.",
+    ways: [
       {
-        title: "One print per look",
-        body: "Let the ajrakh piece lead and keep everything else solid: ivory, indigo or black.",
+        title: "Over a white shirt",
+        body: "Let the shirt's sleeves and hem show, and wear it with blue denim. Our favourite way, as in the photo.",
       },
       {
-        title: "Throw it over basics",
-        body: "The Ajrakh Jacket over a white tee and straight trousers is our most-repeated outfit.",
+        title: "Over a dress",
+        body: "Tie it over a simple white or pastel dress, like the Tranquil Dress, for texture at the top.",
       },
       {
-        title: "Choose leather and metal",
-        body: "A structured leather bag and simple gold jewellery feel right next to the madder reds.",
+        title: "With a skirt",
+        body: "Layer it over a slim tank and tuck into a flowing midi skirt for a soft, romantic look.",
+      },
+      {
+        title: "Over a tee",
+        body: "Pull it over a fitted white tee with straight jeans and sneakers. Tie it loose for ease, snug for shape.",
       },
     ],
-    products: ["ajrakh-jacket", "soil-dress", "tie-shirt", "ajrakh-denim-shirt"],
-  },
-  {
-    slug: "linen-in-the-heat",
-    title: "Linen in the heat",
-    kicker: "Dressing for Indian summers",
-    intro:
-      "Linen is made for our weather. Size for air, embrace a soft crease and keep accessories light.",
-    image: img("elara-dress"),
-    detail: img("elara-dress-detail"),
-    tips: [
-      {
-        title: "Size for ease",
-        body: "A little room lets linen move and breathe. That relaxed drape is the point.",
-      },
-      {
-        title: "Love the creases",
-        body: "A lived-in crumple is part of linen's charm. Steam lightly; never press it flat.",
-      },
-      {
-        title: "Keep it light",
-        body: "Woven bags, flat sandals and one pair of earrings. Let the fabric feel effortless.",
-      },
-    ],
-    products: ["elara-dress", "bloom-dress", "linen-printed-dress", "wave-collared-top"],
+    pairWith: ["tranquil-dress", "bibb-top"],
   },
 ];
 
