@@ -237,23 +237,6 @@ export function Header() {
           <Wordmark compact={scrolled} />
 
           <div className="flex items-center justify-end gap-5">
-            <a
-              href="/account"
-              aria-label="Account"
-              className="hidden text-ink/80 transition-colors hover:text-ritual sm:block"
-            >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 18 18"
-                stroke="currentColor"
-                strokeWidth="1.1"
-                fill="none"
-              >
-                <circle cx="9" cy="5.5" r="3.5" />
-                <path d="M2 16.5c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5" />
-              </svg>
-            </a>
             <button
               aria-label={`Bag, ${bag.count} items`}
               className="relative text-ink/80 transition-colors hover:text-ritual"
@@ -580,9 +563,6 @@ export function Header() {
             </Link>
           </div>
           <div className="mt-auto space-y-3 border-t border-border px-6 py-6">
-            <a href="/account" onClick={closeAll} className="block font-sans text-sm text-ink">
-              My account
-            </a>
             <Link to="/contact" onClick={closeAll} className="block font-sans text-sm text-ink">
               Contact
             </Link>
