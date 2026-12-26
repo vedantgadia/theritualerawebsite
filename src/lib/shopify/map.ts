@@ -3,6 +3,7 @@
  * Pure: no network, no environment; unit tested in src/test/shopify-map.test.ts.
  */
 import {
+  MADE_TO_ORDER_SIZE,
   SHIPPING_RETURNS,
   sizeOrder,
   type ProductDetail,
@@ -150,19 +151,31 @@ export function mapProduct(
   const tags = node.tags.map((t) => t.trim());
   const lower = tags.map((t) => t.toLowerCase());
   const variants = node.variants.nodes;
-  const madeToOrder = lower.includes(TAG_MADE_TO_ORDER);
+  const taggedMadeToOrder = lower.includes(TAG_MADE_TO_ORDER);
+
+  const sizeName = (v: (typeof variants)[number]) =>
+    v.selectedOptions.find((o) => o.name.toLowerCase() === SIZE_OPTION.toLowerCase())?.value ??
+    v.selectedOptions[0]?.value ??
+    "One size";
+  const isMtoName = (name: string) => name.toLowerCase() === MADE_TO_ORDER_SIZE.toLowerCase();
+  // A product with its own "Made to order" option sells its other sizes as ready pieces.
+  // Without one, the made-to-order tag means every size is made to order.
+  const hasMtoOption = variants.some((v) => isMtoName(sizeName(v)));
 
   const sizes = variants
-    .map((v) => ({
-      size:
-        v.selectedOptions.find((o) => o.name.toLowerCase() === SIZE_OPTION.toLowerCase())?.value ??
-        v.selectedOptions[0]?.value ??
-        "One size",
-      // Made to order keeps selling at 0 stock (Shopify "continue selling"), so go by availability.
-      stock: madeToOrder ? (v.availableForSale ? 99 : 0) : stockOf(v),
-      variantId: v.id,
-    }))
+    .map((v) => {
+      const size = sizeName(v);
+      const mto = isMtoName(size) || (taggedMadeToOrder && !hasMtoOption);
+      return {
+        size,
+        // Made to order keeps selling at 0 stock (Shopify "continue selling"), so go by availability.
+        stock: mto ? (v.availableForSale ? 99 : 0) : stockOf(v),
+        variantId: v.id,
+        madeToOrder: mto,
+      };
+    })
     .sort((a, b) => sizeOrder(a.size) - sizeOrder(b.size));
+  const madeToOrder = sizes.length > 0 && sizes.every((s) => s.madeToOrder);
 
   const prices = variants.map((v) => Number(v.price.amount));
   const compare = variants.map((v) => (v.compareAtPrice ? Number(v.compareAtPrice.amount) : 0));

@@ -2,7 +2,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { getCollections, getProductBySlug, getRelatedProducts } from "@/lib/shop.functions";
 import { formatINR } from "@/lib/format";
-import { oneOfOneLabel } from "@/lib/catalog";
+import { offersBoth, oneOfOneLabel } from "@/lib/catalog";
 import { useBag } from "@/lib/cart";
 import { Accordion, Badge, Button, Sheet } from "@/components/ui/brand";
 import { ProductCard } from "@/components/site/product-card";
@@ -60,6 +60,10 @@ function ProductPage() {
   const [mtmOpen, setMtmOpen] = useState(false);
 
   const totalStock = product.sizes.reduce((s, sz) => s + sz.stock, 0);
+  // A ready piece that can also be made to order shows both options.
+  const both = offersBoth(product.sizes);
+  const readySizes = product.sizes.filter((s) => !s.madeToOrder && s.stock > 0).map((s) => s.size);
+  const chosen = product.sizes.find((s) => s.size === size);
 
   function addToBag() {
     if (!size) {
@@ -74,7 +78,7 @@ function ProductPage() {
       size,
       image: product.images[0] ?? "",
       quantity: 1,
-      madeToOrder: product.madeToOrder,
+      madeToOrder: chosen?.madeToOrder ?? product.madeToOrder,
     });
   }
 
@@ -159,7 +163,9 @@ function ProductPage() {
           <div className="flex flex-wrap gap-1.5">
             {product.isNew && <Badge tone="ink">New</Badge>}
             {product.limitedEdition && <Badge tone="gold">Limited Edition</Badge>}
-            {totalStock > 0 && product.madeToOrder && <Badge tone="gold">Made to order</Badge>}
+            {totalStock > 0 && (product.madeToOrder || both) && (
+              <Badge tone="gold">{both ? "Also made to order" : "Made to order"}</Badge>
+            )}
             {totalStock === 0 && <Badge tone="ink">Found her home</Badge>}
           </div>
           <h1 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
@@ -175,11 +181,15 @@ function ProductPage() {
           <p className="mt-3 border-l-2 border-gold pl-3 text-[13px] font-light leading-relaxed text-deep-denim">
             {product.madeToOrder
               ? "We make this piece for you once you order it, cut and stitched by hand in our Mumbai studio. Tap Customise to share your measurements or ask about the fit."
-              : totalStock === 0
-                ? "This piece was one of one, and it has found its home. We can make something like it for you."
-                : oneOfOneLabel(product.sizes) === "1 of 1"
-                  ? "This piece is one of one. Once it finds its home, it's gone for good."
-                  : "We made a single piece in each size. Once one finds its home, it's gone for good."}
+              : both
+                ? readySizes.length
+                  ? `Size ${readySizes.join(", ")} is ready to ship, and it's one of one. Or choose Made to order and we'll make one for you, in your size.`
+                  : "The ready piece has found its home, but we can still make one for you: choose Made to order."
+                : totalStock === 0
+                  ? "This piece was one of one, and it has found its home. We can make something like it for you."
+                  : oneOfOneLabel(product.sizes) === "1 of 1"
+                    ? "This piece is one of one. Once it finds its home, it's gone for good."
+                    : "We made a single piece in each size. Once one finds its home, it's gone for good."}
           </p>
 
           <p className="mt-6 text-sm font-light leading-relaxed text-deep-denim">
@@ -223,7 +233,14 @@ function ProductPage() {
               })}
             </div>
             <p className="mt-2 min-h-5 text-xs font-light">
-              {error ? <span className="text-terracotta">Please choose a size.</span> : null}
+              {error ? (
+                <span className="text-terracotta">Please choose a size.</span>
+              ) : both && chosen?.madeToOrder ? (
+                <span className="text-deep-denim">
+                  We'll make this one for you after you order. Tap Customise to share your size or
+                  measurements.
+                </span>
+              ) : null}
             </p>
           </div>
 

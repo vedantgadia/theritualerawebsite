@@ -12,6 +12,16 @@ export interface SizeStock {
   stock: number;
   /** Shopify variant id; absent for the mock catalogue. */
   variantId?: string;
+  /** This option is made for the customer after they order (e.g. a "Made to order" size). */
+  madeToOrder?: boolean;
+}
+
+/** Name of the size option for "we make it for you", offered alongside a ready piece. */
+export const MADE_TO_ORDER_SIZE = "Made to order";
+
+/** A ready piece that can also be made to order: shows both options. */
+export function offersBoth(sizes: SizeStock[]): boolean {
+  return sizes.some((s) => s.madeToOrder) && sizes.some((s) => !s.madeToOrder);
 }
 
 export interface CatalogProduct {
