@@ -10,7 +10,7 @@ Drafted 21 November 2026 for The Ritual Era (store `cuzujw-1p`). The Privacy Pol
 - **Tax**: the business is not GST-registered, so the policies say no tax is added at checkout (checked 21 Nov 2026: Shopify adds no tax to orders). Update this wording if the business registers for GST.
 - **Phone number**: +91 97697 28791 (confirmed).
 - **Email**: info@theritualera.com (confirmed).
-- **Refunds**: exchange for another piece, or alter or remake it in your size (no refunds for change of mind). Refunds only for damaged, defective or wrong items, or cancellation before dispatch. Store credit is valid for 12 months. Sale items cannot be exchanged.
+- **Refunds**: exchange for another piece, or alter or remake it in your size (no refunds for change of mind). Refunds only for damaged, defective or wrong items, or cancellation before dispatch. Store credit is valid for 6 months. Working days are Monday to Saturday, excluding public holidays. Sale items cannot be exchanged.
 - **Timings**: 48 hours to report damage. Dispatch in 3–5 working days (as on the product pages). Delivery in 2–4 working days to metros and 4–7 elsewhere. Refunds processed in 5–7 working days.
 - **Return shipping**: the customer pays to send back a size or style exchange, and the brand pays to send the replacement.
 - **Shipping area**: India only, which matches the store's only shipping zone.
@@ -20,7 +20,7 @@ Drafted 21 November 2026 for The Ritual Era (store `cuzujw-1p`). The Privacy Pol
 
 ## Refund & Exchange Policy
 
-_Last updated: 21 December 2026_
+_Last updated: 26 December 2026_
 
 We make only one piece of each design, by hand, in our Mumbai studio. Because there is no second piece in another size to swap, we offer to exchange it for another piece, or to alter or remake it in your size.
 
@@ -33,7 +33,7 @@ We make only one piece of each design, by hand, in our Mumbai studio. Because th
 - Pieces must be unworn, unwashed and unaltered, with all original tags and packaging attached.
 - To start an exchange, email info@theritualera.com or WhatsApp us on +91 97697 28791 with your order number and what you would like: another piece, an alteration or a remake. We will share the return address or arrange a pickup where available.
 - Once we receive and check the piece, we dispatch an exchanged piece within 3–5 working days. An altered or remade piece is sent once it is ready. If the piece you exchange for costs more, we will send you a link to pay the difference.
-- If you would rather not exchange, alter or remake the piece, we will issue store credit for the amount paid, valid for 12 months.
+- If you would rather not exchange, alter or remake the piece, we will issue store credit for the amount paid, valid for 6 months from the date it is issued.
 
 ### Refunds
 We do not offer refunds for change of mind. We refund to your original payment method only when:
@@ -42,7 +42,9 @@ We do not offer refunds for change of mind. We refund to your original payment m
 - you cancel your order before it has been dispatched; or
 - we are unable to fulfil your order.
 
-Approved refunds are processed within 5–7 working days. Your bank or card provider may take a few more days to show the amount in your account.
+Approved refunds are processed within 5–7 working days.
+
+_Working days are Monday to Saturday, excluding public holidays._ Your bank or card provider may take a few more days to show the amount in your account.
 
 ### Pieces that cannot be exchanged
 
@@ -54,14 +56,14 @@ Approved refunds are processed within 5–7 working days. Your bank or card prov
 We cover return shipping for damaged, defective or incorrect items. For exchanges, alterations and remakes, the cost of sending the piece back to us is yours, and we cover the cost of sending it back to you.
 
 ### Questions
-Email info@theritualera.com or WhatsApp +91 97697 28791, 10am–7pm (closed on public holidays).
+Email info@theritualera.com or WhatsApp +91 97697 28791, Monday to Saturday, 10am–7pm (closed on Sundays and public holidays).
 
 
 ---
 
 ## Shipping Policy
 
-_Last updated: 21 November 2026_
+_Last updated: 26 December 2026_
 
 ### Where we ship
 We currently ship to addresses within India. For orders outside India, please write to us at info@theritualera.com before ordering.
@@ -77,6 +79,7 @@ The shipping charge is shown at checkout before you pay. The price you see is th
 
 - In-stock pieces are dispatched within **3–5 working days** of your order. Many of our pieces are finished by hand, so please allow this time for us to prepare yours.
 - Once dispatched, delivery usually takes 2–4 working days to metro cities and 4–7 working days elsewhere in India.
+- Working days are Monday to Saturday, excluding public holidays.
 - Made-to-measure pieces have their own timeline, which we confirm with you before you order.
 
 Delivery times are estimates. Delays caused by courier partners, weather, public holidays or other events outside our control can occur, and we will keep you informed.
@@ -90,14 +93,14 @@ When your order is dispatched, we email you the courier name and tracking number
 - If a delivery fails because the address was incomplete or nobody was available after the courier's attempts, the parcel returns to us. We can re-send it once the re-shipping charge is paid.
 
 ### Questions
-Email info@theritualera.com or WhatsApp +91 97697 28791, 10am–7pm (closed on public holidays).
+Email info@theritualera.com or WhatsApp +91 97697 28791, Monday to Saturday, 10am–7pm (closed on Sundays and public holidays).
 
 
 ---
 
 ## Terms of Service
 
-_Last updated: 21 November 2026_
+_Last updated: 26 December 2026_
 
 ### 1. About these terms
 This website and store are operated by The Ritual Era ("we", "us", "our"), a womenswear label based in Mumbai, India. By browsing our site or placing an order, you agree to these Terms of Service, our Privacy Policy, Shipping Policy and Refund & Exchange Policy. If you do not agree, please do not use the site.
@@ -149,7 +152,7 @@ These terms are governed by the laws of India. Any dispute is subject to the exc
 We may update these terms from time to time. The version on this page when you place your order applies to that order.
 
 ### 13. Contact and grievances
-For any question or complaint, email info@theritualera.com or WhatsApp +91 97697 28791, 10am–7pm (closed on public holidays). We acknowledge complaints within 48 hours and aim to resolve them within 30 days.
+For any question or complaint, email info@theritualera.com or WhatsApp +91 97697 28791, Monday to Saturday, 10am–7pm (closed on Sundays and public holidays). We acknowledge complaints within 48 hours and aim to resolve them within 30 days.
 
 
 ---
@@ -166,7 +169,7 @@ For any question or complaint, email info@theritualera.com or WhatsApp +91 97697
 
 **Phone / WhatsApp:** +91 97697 28791
 
-**Hours:** 10am–7pm (closed on public holidays)
+**Hours:** Monday to Saturday, 10am–7pm (closed on Sundays and public holidays)
 
 **Grievance officer:** Priyanka Bhartia, reachable at info@theritualera.com
 

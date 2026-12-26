@@ -369,7 +369,7 @@ function Home() {
             "UPI, cards & netbanking",
             "M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2",
           ],
-          ["Here to help", "WhatsApp us, 10am – 7pm", "M4 5h16v11H9l-5 4V5zM8 10h8M8 13h5"],
+          ["Here to help", "WhatsApp us, Mon–Sat 10am–7pm", "M4 5h16v11H9l-5 4V5zM8 10h8M8 13h5"],
         ].map(([title, sub, d], i) => (
           <div
             key={title}

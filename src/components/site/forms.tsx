@@ -117,7 +117,8 @@ export function ContactForm() {
   if (f.status === "done") {
     return (
       <ThankYou title="Thank you. Your message is with us.">
-        We'll reply by email or phone, 10am–7pm. For anything urgent, message us on WhatsApp.
+        We'll reply by email or phone, Monday to Saturday, 10am–7pm. For anything urgent, message us
+        on WhatsApp.
       </ThankYou>
     );
   }
