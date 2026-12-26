@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_site/collections/")({
     meta: seo({
       title: "Collections",
       description:
-        "Stories in cloth: Denim Reimagined, Ajrakh Stories, The Crochet Edit, Little Blooms, Linen Days and Chanderi Hours.",
+        "Stories in cloth: Denim Reimagined, Ajrakh Stories, The Crochet Edit, Linen Days and Chanderi Hours.",
       image: "/media/products/editorial-2.webp",
     }),
   }),
