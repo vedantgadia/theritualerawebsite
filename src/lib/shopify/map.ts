@@ -20,6 +20,7 @@ import {
   TAG_NEW,
   slugify,
 } from "./schema";
+import { fabricCopy } from "@/lib/fabric-copy";
 
 const mf = (alias: string, key: string) =>
   `${alias}: metafield(namespace: "${METAFIELD_NAMESPACE}", key: "${key}") { value }`;
@@ -172,6 +173,7 @@ export function mapProduct(
   const primary = node.productType ? slugify(node.productType) : (categorySlugs[0] ?? null);
   if (primary && !categorySlugs.includes(primary)) categorySlugs.unshift(primary);
 
+  const byFabric = fabricCopy(node.fabric?.value ?? "");
   const rank = node.bestsellerRank?.value ? Number.parseInt(node.bestsellerRank.value, 10) : NaN;
 
   return {
@@ -195,9 +197,10 @@ export function mapProduct(
     collections: tagValues(tags, COLLECTION_TAG_PREFIX),
     isNew: lower.includes(TAG_NEW),
     bestsellerRank: Number.isFinite(rank) ? rank : null,
-    fabricNotes: node.fabricNotes?.value ?? "",
-    fitNotes: node.fitNotes?.value ?? "",
-    careInstructions: node.care?.value ?? "",
+    // A product's own text wins; otherwise the copy for its fabric.
+    fabricNotes: node.fabricNotes?.value?.trim() || byFabric?.craft || "",
+    fitNotes: node.fitNotes?.value?.trim() || byFabric?.fit || "",
+    careInstructions: node.care?.value?.trim() || byFabric?.care || "",
     shippingReturns: SHIPPING_RETURNS,
   };
 }

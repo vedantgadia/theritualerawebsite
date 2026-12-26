@@ -270,3 +270,17 @@ describe("made-to-order pieces", () => {
     expect(availabilityLabel(p)).not.toBe("Made to order");
   });
 });
+
+describe("fabric copy", () => {
+  it("fills empty product notes from the fabric, and keeps a product's own text", () => {
+    const node = asStorefrontNode(MOCK_PRODUCTS[0]!, 0);
+    node.fabric = { value: "linen" };
+    node.fabricNotes = null;
+    node.fitNotes = { value: "Own fit note." };
+    node.care = { value: "" };
+    const p = mapProduct(node);
+    expect(p.fabricNotes).toMatch(/linen/i);
+    expect(p.fitNotes).toBe("Own fit note.");
+    expect(p.careInstructions).toMatch(/wash/i);
+  });
+});
