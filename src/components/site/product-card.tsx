@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import type { CatalogProduct } from "@/lib/shop.functions";
 import { formatINR } from "@/lib/format";
 import { Badge } from "@/components/ui/brand";
-import { availabilityLabel } from "@/lib/catalog";
 
 export function ProductCard({
   product,
@@ -36,7 +35,7 @@ export function ProductCard({
         <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {product.isNew && <Badge tone="ink">New</Badge>}
           {product.limitedEdition && <Badge tone="gold">Limited Edition</Badge>}
-          {totalStock > 0 && <Badge tone="gold">{availabilityLabel(product)}</Badge>}
+          {totalStock > 0 && product.madeToOrder && <Badge tone="gold">Made to order</Badge>}
           {totalStock === 0 && <Badge tone="ink">Found her home</Badge>}
         </div>
         {totalStock > 0 && (
