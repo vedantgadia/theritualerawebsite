@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { Logo, Parallax, ScrollWords, StitchDivider } from "@/components/site/motion";
 import { useReveal } from "@/hooks/use-reveal";
 import { whatsappLink } from "@/lib/contact";
+import { getCatalog, type CatalogProduct } from "@/lib/shop.functions";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/about")({
@@ -13,8 +14,24 @@ export const Route = createFileRoute("/_site/about")({
       image: "/media/founder-priyanka.webp",
     }),
   }),
+  loader: async () => ({ looks: pickLooks(await getCatalog({ data: { sort: "newest" } })) }),
   component: About,
 });
+
+/*
+ * The two "Our story" photos come from pieces that are live and in stock right now,
+ * so a piece that has sold never shows here. One top and one dress where possible.
+ */
+function pickLooks(products: CatalogProduct[]): CatalogProduct[] {
+  const live = products.filter((p) => p.images[0] && p.sizes.some((s) => s.stock > 0));
+  const picks: CatalogProduct[] = [];
+  for (const cat of ["tops-shirts", "dresses"]) {
+    const p = live.find((x) => x.categorySlugs.includes(cat) && !picks.includes(x));
+    if (p) picks.push(p);
+  }
+  for (const p of live) if (picks.length < 2 && !picks.includes(p)) picks.push(p);
+  return picks;
+}
 
 const PILLARS = [
   {
@@ -37,6 +54,7 @@ const PILLARS = [
 
 function About() {
   const ref = useReveal();
+  const { looks } = Route.useLoaderData();
   return (
     <div ref={ref as React.RefObject<HTMLDivElement>}>
       {/* The logo, stitched in */}
@@ -68,24 +86,25 @@ function About() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-8 sm:py-24 md:grid-cols-2 md:gap-20">
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          <div className="reveal-img">
-            <img
-              src="/media/products/editorial-2.webp"
-              alt="Teal linen wrap jacket and ivory trousers"
-              loading="lazy"
-              className="aspect-[3/4] w-full object-cover"
-            />
-          </div>
-          <Parallax speed={0.08} className="mt-12">
-            <div className="reveal-img">
-              <img
-                src="/media/products/editorial-4.webp"
-                alt="Teal floral silk wrap dress"
-                loading="lazy"
-                className="aspect-[3/4] w-full object-cover"
-              />
-            </div>
-          </Parallax>
+          {looks.map((p, i) => {
+            const img = (
+              <Link to="/product/$slug" params={{ slug: p.slug }} className="reveal-img block">
+                <img
+                  src={p.images[0]}
+                  alt={p.name}
+                  loading="lazy"
+                  className="aspect-[3/4] w-full object-cover"
+                />
+              </Link>
+            );
+            return i === 0 ? (
+              <div key={p.slug}>{img}</div>
+            ) : (
+              <Parallax key={p.slug} speed={0.08} className="mt-12">
+                {img}
+              </Parallax>
+            );
+          })}
         </div>
         <div className="reveal max-w-md space-y-5 text-[15px] font-light leading-relaxed text-deep-denim">
           <p className="eyebrow">Our story</p>
