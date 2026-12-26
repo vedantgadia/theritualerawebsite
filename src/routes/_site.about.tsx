@@ -81,7 +81,7 @@ function About() {
           text="The Ritual Era is contemporary womenswear for women who dress for themselves."
           className="font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.6rem]"
         />
-        <p className="reveal mx-auto mt-8 max-w-2xl text-[15px] font-light leading-relaxed text-deep-denim sm:text-base">
+        <p className="reveal mx-auto mt-8 max-w-2xl text-[17px] font-normal leading-[1.8] text-deep-denim sm:text-lg">
           Designed and made in-house in Mumbai, our pieces pair modern silhouettes with interesting
           fabrics, textures and Indian textiles. Each design is made in limited quantities, to be
           worn often and kept for years.
@@ -111,7 +111,7 @@ function About() {
             );
           })}
         </div>
-        <div className="reveal max-w-md space-y-5 text-[15px] font-light leading-relaxed text-deep-denim">
+        <div className="reveal max-w-lg space-y-5 text-[17px] font-normal leading-[1.8] text-deep-denim sm:text-lg">
           <p className="eyebrow">Our story</p>
           <h2 className="font-display text-3xl leading-tight text-ink sm:text-4xl">
             Getting dressed is a daily ritual. We make the pieces worth reaching for.
@@ -125,7 +125,7 @@ function About() {
             We believe style isn't about becoming someone new every day. It's about coming back to
             yourself. So we don't chase trends or fill racks.
           </p>
-          <p className="font-display text-lg italic text-ink">
+          <p className="font-display text-xl italic text-ink">
             We make fewer things, and we make them well.
           </p>
         </div>
@@ -147,8 +147,8 @@ function About() {
           <div className="reveal max-w-md">
             <p className="eyebrow mb-3">The founder</p>
             <h2 className="font-display text-4xl text-ink">Priyanka Bhartia</h2>
-            <p className="mt-1 font-sans text-sm text-taupe">Founder &amp; Designer</p>
-            <div className="mt-6 space-y-4 text-[15px] font-light leading-relaxed text-deep-denim">
+            <p className="mt-1 font-sans text-base text-taupe">Founder &amp; Designer</p>
+            <div className="mt-6 space-y-4 text-[17px] font-normal leading-[1.8] text-deep-denim sm:text-lg">
               <p>
                 Priyanka studied fashion at De Montfort University in Leicester, UK. She started The
                 Ritual Era to reimagine everyday dressing: clothes that feel distinctive yet
@@ -159,7 +159,7 @@ function About() {
                 materials in unexpected ways to create pieces that feel modern and personal. She is
                 part of every piece, from the first sketch to the final stitch.
               </p>
-              <p className="font-display text-lg italic text-ink">
+              <p className="font-display text-xl italic text-ink">
                 "We don't design for a season. We design beyond it."
               </p>
             </div>
@@ -192,7 +192,9 @@ function About() {
                 <span className="font-display text-3xl text-gold">0{i + 1}</span>
                 <div>
                   <h3 className="font-display text-2xl text-ink">{p.title}</h3>
-                  <p className="mt-2 text-sm font-light leading-relaxed text-washed">{p.body}</p>
+                  <p className="mt-2 text-base font-normal leading-[1.75] text-washed sm:text-[17px]">
+                    {p.body}
+                  </p>
                 </div>
               </div>
             ))}
