@@ -39,13 +39,16 @@ export const Route = createFileRoute("/_site/")({
   component: Home,
 });
 
+/* Hero slideshow: chosen live pieces with a full look and a detail shot. Sold pieces drop out. */
 const HERO_LOOKS = [
-  "feather-co-ord-set",
   "amaya-shirt",
-  "sora-dress",
+  "elara-dress",
+  "caramel-top",
   "ajrakh-jacket",
-  "cherrie-pie-dress",
+  "sunflower-bib-top",
+  "hue-shirt",
 ];
+const HERO_MIN = 4;
 const LOOKBOOK_STRIP = [
   "bubblegum-shirt",
   "elara-dress",
@@ -115,6 +118,14 @@ function Home() {
   const pick = (slugs: string[]) =>
     slugs.map((s) => bySlug.get(s)).filter((p): p is CatalogProduct => !!p);
 
+  // Keep at least HERO_MIN slides: top up from other in-stock pieces that have a detail shot.
+  const inStock = (p: CatalogProduct) => p.sizes.some((s) => s.stock > 0);
+  const heroLooks = pick(HERO_LOOKS).filter(inStock);
+  for (const p of all) {
+    if (heroLooks.length >= HERO_MIN) break;
+    if (inStock(p) && p.images.length > 1 && !heroLooks.includes(p)) heroLooks.push(p);
+  }
+
   const newArrivals = all.filter((p) => p.isNew).slice(0, 10);
   const bestsellers = all
     .filter((p) => p.bestsellerRank != null)
@@ -123,7 +134,7 @@ function Home() {
 
   return (
     <div ref={ref as React.RefObject<HTMLDivElement>}>
-      <Hero looks={pick(HERO_LOOKS)} />
+      <Hero looks={heroLooks} />
 
       {/* Ticker */}
       <div className="border-y border-sand/70 bg-linen py-3.5 text-ink">
@@ -480,6 +491,29 @@ function Difference() {
 
 /* ------------------------------------------------------------------ Hero */
 
+/* The slide's photos open the piece's product page. */
+function HeroLink({
+  look,
+  className,
+  children,
+}: {
+  look: CatalogProduct | undefined;
+  className: string;
+  children: React.ReactNode;
+}) {
+  if (!look) return <div className={className}>{children}</div>;
+  return (
+    <Link
+      to="/product/$slug"
+      params={{ slug: look.slug }}
+      aria-label={`View ${look.name}`}
+      className={`${className} cursor-pointer`}
+    >
+      {children}
+    </Link>
+  );
+}
+
 function Hero({ looks }: { looks: CatalogProduct[] }) {
   const [active, setActive] = useCycle(looks.length, SLIDE_MS);
   const look = looks[active];
@@ -557,7 +591,10 @@ function Hero({ looks }: { looks: CatalogProduct[] }) {
         {/* Imagery */}
         <div className="relative order-1 lg:order-2 lg:col-span-7">
           <div className="relative mx-auto max-w-[620px] pb-10 lg:pb-14">
-            <div className="relative ml-auto aspect-[4/5] w-[78%] overflow-hidden rounded-t-[999px] bg-sand/50 shadow-[0_30px_60px_-30px_rgba(15,34,51,0.35)] lg:w-[70%]">
+            <HeroLink
+              look={look}
+              className="relative ml-auto block aspect-[4/5] w-[78%] overflow-hidden rounded-t-[999px] bg-sand/50 shadow-[0_30px_60px_-30px_rgba(15,34,51,0.35)] lg:w-[70%]"
+            >
               {looks.map((p, i) => (
                 <img
                   key={p.slug}
@@ -568,11 +605,14 @@ function Hero({ looks }: { looks: CatalogProduct[] }) {
                   className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ${i === active ? "kenburns opacity-100" : "opacity-0"}`}
                 />
               ))}
-            </div>
+            </HeroLink>
 
             {/* Detail close-up of the same garment, drifting on scroll */}
             <Parallax speed={0.1} className="absolute bottom-0 left-0 w-[40%] lg:w-[36%]">
-              <div className="relative aspect-[4/5] overflow-hidden border-[6px] border-ivory bg-sand/50 shadow-[0_24px_50px_-24px_rgba(15,34,51,0.4)]">
+              <HeroLink
+                look={look}
+                className="relative block aspect-[4/5] overflow-hidden border-[6px] border-ivory bg-sand/50 shadow-[0_24px_50px_-24px_rgba(15,34,51,0.4)]"
+              >
                 {looks.map((p, i) => (
                   <img
                     key={p.slug}
@@ -583,7 +623,7 @@ function Hero({ looks }: { looks: CatalogProduct[] }) {
                     className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1400ms] ${i === active ? "scale-100 opacity-100" : "scale-110 opacity-0"}`}
                   />
                 ))}
-              </div>
+              </HeroLink>
               <p className="mt-2 font-sans text-xs text-taupe">The detail</p>
             </Parallax>
 
