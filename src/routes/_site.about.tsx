@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Logo, Parallax, ScrollWords, StitchDivider } from "@/components/site/motion";
 import { useReveal } from "@/hooks/use-reveal";
+import { whatsappLink } from "@/lib/contact";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/about")({
@@ -8,7 +9,7 @@ export const Route = createFileRoute("/_site/about")({
     meta: seo({
       title: "About Us",
       description:
-        "The Ritual Era designs timeless everyday wear for the modern woman, made once, by hand, in our Mumbai studio. One piece per design, never mass-produced.",
+        "The Ritual Era is contemporary womenswear for women who dress for themselves, designed and made in-house in Mumbai in limited quantities, never mass produced.",
       image: "/media/founder-priyanka.webp",
     }),
   }),
@@ -17,20 +18,20 @@ export const Route = createFileRoute("/_site/about")({
 
 const PILLARS = [
   {
-    title: "Denim at the heart",
-    body: "Denim is our constant. We reimagine it through Indian textiles like ajrakh, hakoba, chanderi and crochet, and through unexpected fabric pairings.",
+    title: "Fabric-led design",
+    body: "Modern silhouettes in interesting fabrics and textures, from Indian textiles like ajrakh, chanderi and hakoba to denim, linen and crochet.",
   },
   {
-    title: "One of one",
-    body: "We make a single piece of every design. The piece you choose is yours alone, and each time you visit you'll find something new.",
-  },
-  {
-    title: "Never mass-produced",
-    body: "No production lines, no bulk runs. Every piece is cut and stitched in our Mumbai studio. Making less keeps us sustainable, and frees us to keep creating new collections.",
+    title: "Made in-house in Mumbai",
+    body: "Designed and stitched in our own studio, in limited quantities and never mass produced, so we choose every fabric and check every seam.",
   },
   {
     title: "Made for you",
-    body: "Want a piece in your size, a different length or another fabric? Tell us, and we'll do our best to make it exactly as you wish.",
+    body: "Select pieces can be made to order, or customised in size, length or fabric.",
+  },
+  {
+    title: "Always something new",
+    body: "Fresh pieces arrive often, and once a design sells out, it rarely comes back. Find the one that feels like you before someone else does.",
   },
 ];
 
@@ -47,16 +48,21 @@ function About() {
             className="rise-in mt-10 font-display text-2xl italic text-ritual sm:text-3xl"
             style={{ animationDelay: "1.6s" }}
           >
-            Her Forever Prêt
+            Her Forever Prêt.
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-5xl px-6 py-24 text-center sm:py-32">
         <ScrollWords
-          text="At The Ritual Era, we believe getting dressed is one of the first rituals of the day, a quiet moment that sets the tone for everything that follows."
+          text="The Ritual Era is contemporary womenswear for women who dress for themselves."
           className="font-display text-[1.75rem] leading-[1.3] text-ink sm:text-[2.6rem]"
         />
+        <p className="reveal mx-auto mt-8 max-w-2xl text-[15px] font-light leading-relaxed text-deep-denim sm:text-base">
+          Designed and made in-house in Mumbai, our pieces pair modern silhouettes with interesting
+          fabrics, textures and Indian textiles. Each design is made in limited quantities, to be
+          worn often and kept for years.
+        </p>
         <StitchDivider className="mx-auto mt-14 max-w-xs" />
       </section>
 
@@ -82,23 +88,21 @@ function About() {
           </Parallax>
         </div>
         <div className="reveal max-w-md space-y-5 text-[15px] font-light leading-relaxed text-deep-denim">
-          <p className="eyebrow">Our philosophy</p>
+          <p className="eyebrow">Our story</p>
+          <h2 className="font-display text-3xl leading-tight text-ink sm:text-4xl">
+            Getting dressed is a daily ritual. We make the pieces worth reaching for.
+          </h2>
           <p>
-            It's a chance to express who you are, how you feel, and how you choose to show up in the
-            world.
+            The Ritual Era is a contemporary womenswear label, designed and made in-house in Mumbai.
+            We make smart, everyday clothes with a distinctive edge: comfortable, versatile and made
+            to last beyond a season.
           </p>
           <p>
-            Born from a desire to create clothing that feels as effortless as it is intentional, The
-            Ritual Era designs timeless everyday wear for the modern woman. We focus on elevated
-            essentials that blend comfort, versatility and thoughtful craftsmanship, creating pieces
-            that move seamlessly through every part of your day.
-          </p>
-          <p>
-            Because we believe true style isn't about constantly becoming someone new. It's about
-            returning to yourself, every single day.
+            We believe style isn't about becoming someone new every day. It's about coming back to
+            yourself. So we don't chase trends or fill racks.
           </p>
           <p className="font-display text-lg italic text-ink">
-            And that's where every ritual begins.
+            We make fewer things, and we make them well.
           </p>
         </div>
       </section>
@@ -119,15 +123,17 @@ function About() {
           <div className="reveal max-w-md">
             <p className="eyebrow mb-3">The founder</p>
             <h2 className="font-display text-4xl text-ink">Priyanka Bhartia</h2>
+            <p className="mt-1 font-sans text-sm text-taupe">Founder &amp; Designer</p>
             <div className="mt-6 space-y-4 text-[15px] font-light leading-relaxed text-deep-denim">
               <p>
-                A Fashion Design graduate from De Montfort University, Priyanka started The Ritual
-                Era to make the clothes she couldn't find: refined, easy to wear, and full of quiet
-                detail.
+                Priyanka studied fashion at De Montfort University in Leicester, UK. She started The
+                Ritual Era to reimagine everyday dressing: clothes that feel distinctive yet
+                effortless, made with care and designed to stay relevant long after trends move on.
               </p>
               <p>
-                Her design language returns again and again to denim, pieced, panelled and stitched
-                alongside the Indian textiles she grew up with.
+                She loves working with fabric, pairing Indian textiles, denim and contemporary
+                materials in unexpected ways to create pieces that feel modern and personal. She is
+                part of every piece, from the first sketch to the final stitch.
               </p>
               <p className="font-display text-lg italic text-ink">
                 "We don't design for a season. We design beyond it."
@@ -151,9 +157,10 @@ function About() {
           </div>
           <div className="space-y-10">
             <div className="reveal">
-              <p className="eyebrow mb-3">Our promise</p>
+              <p className="eyebrow mb-3">What we do</p>
               <h2 className="font-display text-4xl leading-tight text-ink sm:text-5xl">
-                Made once, made <em className="font-normal italic text-ritual">for you</em>
+                Small collections. Thoughtful pieces. Made{" "}
+                <em className="font-normal italic text-ritual">for you</em>.
               </h2>
             </div>
             {PILLARS.map((p, i) => (
@@ -171,20 +178,22 @@ function About() {
 
       <section className="border-t border-border bg-sand/40">
         <div className="mx-auto max-w-2xl px-6 py-20 text-center">
-          <p className="font-display text-3xl text-ink">Find your everyday ritual</p>
+          <p className="font-display text-3xl text-ink">Your everyday ritual starts here.</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to="/new-arrivals"
               className="inline-flex h-12 items-center justify-center rounded-[2px] bg-primary px-8 font-sans text-sm font-medium text-primary-foreground transition-colors hover:bg-[#2a4a76]"
             >
-              Shop new arrivals
+              Explore new arrivals
             </Link>
-            <Link
-              to="/collections"
+            <a
+              href={whatsappLink("Hi! I'd love to know more about The Ritual Era.")}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex h-12 items-center justify-center rounded-[2px] border border-ink/25 px-8 font-sans text-sm font-medium text-ink transition-colors hover:border-ink"
             >
-              Explore collections
-            </Link>
+              Chat with us on WhatsApp
+            </a>
           </div>
         </div>
       </section>
