@@ -2,7 +2,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { getCollections, getProductBySlug, getRelatedProducts } from "@/lib/shop.functions";
 import { formatINR } from "@/lib/format";
-import { availabilityLabel, oneOfOneLabel } from "@/lib/catalog";
+import { oneOfOneLabel } from "@/lib/catalog";
 import { useBag } from "@/lib/cart";
 import { Accordion, Badge, Button, Sheet } from "@/components/ui/brand";
 import { ProductCard } from "@/components/site/product-card";
@@ -159,7 +159,7 @@ function ProductPage() {
           <div className="flex flex-wrap gap-1.5">
             {product.isNew && <Badge tone="ink">New</Badge>}
             {product.limitedEdition && <Badge tone="gold">Limited Edition</Badge>}
-            {totalStock > 0 && <Badge tone="gold">{availabilityLabel(product)}</Badge>}
+            {totalStock > 0 && product.madeToOrder && <Badge tone="gold">Made to order</Badge>}
             {totalStock === 0 && <Badge tone="ink">Found her home</Badge>}
           </div>
           <h1 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
