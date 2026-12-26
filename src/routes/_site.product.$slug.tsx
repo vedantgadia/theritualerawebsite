@@ -166,7 +166,7 @@ function ProductPage() {
             {product.name}
           </h1>
           <p className="mt-2 font-sans text-sm text-taupe">
-            {product.fabric} · {product.colour}
+            {[product.fabric, product.colour].filter(Boolean).join(" · ")}
           </p>
           <p className="mt-5 text-lg text-ink">
             {formatINR(product.price)}
