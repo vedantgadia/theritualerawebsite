@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { availabilityLabel, filterCatalog, type ProductDetail } from "@/lib/catalog";
+import { availabilityLabel, filterCatalog, offersBoth, type ProductDetail } from "@/lib/catalog";
 import { resolveBagLines } from "@/lib/checkout";
 import { CATEGORIES, COLLECTIONS, MOCK_PRODUCTS } from "@/lib/mock-catalog";
 import { collectionInputs, productSetInput } from "@/lib/shopify/import-payload";
@@ -262,6 +262,31 @@ describe("made-to-order pieces", () => {
     expect(p.madeToOrder).toBe(true);
     expect(p.sizes.every((s) => s.stock > 0)).toBe(true);
     expect(availabilityLabel(p)).toBe("Made to order");
+  });
+
+  it("offer a ready size and a Made to order option side by side", () => {
+    const node = asStorefrontNode(MOCK_PRODUCTS[0]!, 0);
+    node.tags = [...node.tags, "made-to-order"];
+    const ready = node.variants.nodes[0]!;
+    ready.quantityAvailable = 1;
+    ready.availableForSale = true;
+    node.variants.nodes = [
+      ready,
+      {
+        ...ready,
+        id: "gid://shopify/ProductVariant/mto",
+        quantityAvailable: 0,
+        availableForSale: true,
+        selectedOptions: [{ name: "Size", value: "Made to order" }],
+      },
+    ];
+    const p = mapProduct(node);
+    expect(p.madeToOrder).toBe(false);
+    expect(offersBoth(p.sizes)).toBe(true);
+    expect(p.sizes.map((s) => [s.stock, s.madeToOrder])).toEqual([
+      [1, false],
+      [99, true],
+    ]);
   });
 
   it("keep one-of-one wording for ready pieces", () => {
