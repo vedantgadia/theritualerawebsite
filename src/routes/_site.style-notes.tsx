@@ -1,15 +1,8 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { getCatalog, type CatalogProduct } from "@/lib/shop.functions";
-import {
-  CARE_NOTES,
-  STYLE_NOTES,
-  STYLE_PHOTO_BASE,
-  STYLE_PHOTO_EXTENSIONS,
-  type StyleLook,
-} from "@/lib/style-notes";
+import { CARE_NOTES, STYLE_NOTES, type StyleNote } from "@/lib/style-notes";
 import { formatINR } from "@/lib/format";
-import { StitchDivider } from "@/components/site/motion";
+import { Parallax, StitchDivider } from "@/components/site/motion";
 import { useReveal } from "@/hooks/use-reveal";
 import { seo } from "@/lib/seo";
 
@@ -18,7 +11,7 @@ export const Route = createFileRoute("/_site/style-notes")({
     meta: seo({
       title: "Style Notes",
       description:
-        "Style Notes from The Ritual Era: one piece, many ways to wear it, with skirts, dresses, shirts and more.",
+        "Style Notes from The Ritual Era: one piece, many ways to wear it. Styling tricks to wear each piece with skirts, dresses, shirts and more.",
       image: "/media/founder-priyanka.webp",
     }),
   }),
@@ -38,11 +31,8 @@ function StyleNotes() {
   const notes = STYLE_NOTES.flatMap((note) => {
     const piece = live(note.piece);
     if (!piece) return [];
-    const looks = note.looks.map((look) => ({
-      look,
-      pair: look.pair ? live(look.pair) : undefined,
-    }));
-    return [{ piece, looks }];
+    const pairs = note.pairWith.map(live).filter((p): p is CatalogProduct => !!p);
+    return [{ note, piece, pairs }];
   });
 
   return (
@@ -56,16 +46,22 @@ function StyleNotes() {
           >
             One piece, <em className="font-normal italic">many ways</em>
           </h1>
-
+          <p
+            className="rise-in mt-5 max-w-xl text-[15px] font-light leading-relaxed text-deep-denim"
+            style={{ animationDelay: "0.24s" }}
+          >
+            Our pieces are made to be worn often. Here's how we style each one: with a skirt, over a
+            dress, on a shirt, and more, so one piece works across your whole wardrobe.
+          </p>
           <nav
             aria-label="Style notes"
             className="rise-in -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
             style={{ animationDelay: "0.36s" }}
           >
-            {notes.map(({ piece }, i) => (
+            {notes.map(({ note: n, piece }, i) => (
               <a
-                key={piece.slug}
-                href={`#${piece.slug}`}
+                key={n.piece}
+                href={`#${n.piece}`}
                 className="whitespace-nowrap rounded-[2px] border border-ink/15 bg-ivory/70 px-4 py-2 font-sans text-[13px] font-medium text-ink/80 transition-colors hover:border-ritual hover:bg-ritual hover:text-ivory"
               >
                 <span className="mr-2 text-taupe">{String(i + 1).padStart(2, "0")}</span>
@@ -82,8 +78,8 @@ function StyleNotes() {
         </div>
       </header>
 
-      {notes.map(({ piece, looks }, i) => (
-        <Story key={piece.slug} piece={piece} looks={looks} index={i} />
+      {notes.map(({ note, piece, pairs }, i) => (
+        <Story key={note.piece} note={note} piece={piece} index={i} pairs={pairs} />
       ))}
 
       {/* Care */}
@@ -134,111 +130,140 @@ function StyleNotes() {
 }
 
 function Story({
+  note,
   piece,
-  looks,
   index,
+  pairs,
 }: {
+  note: StyleNote;
   piece: CatalogProduct;
-  looks: { look: StyleLook; pair: CatalogProduct | undefined }[];
   index: number;
+  pairs: CatalogProduct[];
 }) {
+  const flip = index % 2 === 1;
+  const detail = piece.images[1];
   return (
     <section
-      id={piece.slug}
-      className={`scroll-mt-24 border-b border-border ${index % 2 ? "bg-sand/25" : "bg-ivory"}`}
+      id={note.piece}
+      className={`scroll-mt-24 border-b border-border ${flip ? "bg-sand/25" : "bg-ivory"}`}
     >
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20">
-        <div className="reveal mb-8 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-4xl leading-tight text-ink sm:text-5xl">{piece.name}</h2>
+      <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-20">
+        {/* The piece, with a close-up when there is a second photo */}
+        <div
+          className={`relative lg:sticky lg:top-24 ${detail ? "pb-12" : ""} ${flip ? "lg:order-2" : ""}`}
+        >
           <Link
             to="/product/$slug"
             params={{ slug: piece.slug }}
-            className="inline-flex h-11 items-center justify-center rounded-[2px] bg-primary px-6 font-sans text-sm font-medium text-primary-foreground transition-colors hover:bg-[#2a4a76]"
+            aria-label={`View ${piece.name}`}
+            className="reveal-img block"
           >
-            Shop · {formatINR(piece.price)}
+            <div
+              className={`aspect-[4/5] overflow-hidden bg-sand/40 ${detail ? "w-[86%]" : "w-full"} ${flip ? "ml-auto" : ""}`}
+            >
+              <img
+                src={piece.images[0]}
+                alt={piece.name}
+                loading={index === 0 ? "eager" : "lazy"}
+                className="h-full w-full object-cover"
+              />
+            </div>
           </Link>
+          {detail && (
+            <Parallax
+              speed={0.1}
+              className={`absolute bottom-0 w-[38%] ${flip ? "left-0" : "right-0"}`}
+            >
+              <div className="aspect-[4/5] overflow-hidden border-[6px] border-ivory bg-sand/40 shadow-[0_24px_50px_-24px_rgba(15,34,51,0.4)]">
+                <img
+                  src={detail}
+                  alt=""
+                  aria-hidden
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </Parallax>
+          )}
         </div>
-        <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0">
-          <Tile label="The piece" to={piece.slug}>
-            <img
-              src={piece.images[0]}
-              alt={piece.name}
-              loading={index === 0 ? "eager" : "lazy"}
-              className="h-full w-full object-cover"
-            />
-          </Tile>
-          {looks.map(({ look, pair }) => (
-            <LookTile key={look.photo} look={look} piece={piece} pair={pair} />
-          ))}
+
+        {/* Ways to wear it */}
+        <div className={flip ? "lg:order-1" : ""}>
+          <div className="reveal">
+            <p className="font-sans text-sm font-medium text-taupe">
+              Note {String(index + 1).padStart(2, "0")} · {note.kicker}
+            </p>
+            <h2 className="mt-4 font-display text-4xl leading-[1.08] text-ink sm:text-5xl">
+              {note.ways.length} ways to wear the{" "}
+              <em className="font-normal italic text-ritual">{piece.name}</em>
+            </h2>
+            <p className="mt-5 text-[15px] font-light leading-relaxed text-deep-denim">
+              {note.intro}
+            </p>
+          </div>
+
+          <ol className="mt-10 space-y-7">
+            {note.ways.map((t, i) => (
+              <li
+                key={t.title}
+                className="reveal flex gap-5"
+                style={{ transitionDelay: `${i * 100}ms` }}
+              >
+                <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full border border-dashed border-ritual/50 font-display text-sm italic text-ritual">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="font-display text-xl text-ink">{t.title}</h3>
+                  <p className="mt-1.5 text-sm font-light leading-relaxed text-washed">{t.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="reveal mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              to="/product/$slug"
+              params={{ slug: piece.slug }}
+              className="inline-flex h-12 items-center justify-center rounded-[2px] bg-primary px-8 font-sans text-sm font-medium text-primary-foreground transition-colors hover:bg-[#2a4a76]"
+            >
+              Shop the {piece.name} · {formatINR(piece.price)}
+            </Link>
+          </div>
+
+          {pairs.length > 0 && (
+            <div className="reveal mt-12">
+              <p className="eyebrow mb-4 border-b border-dashed border-taupe/30 pb-3">
+                Wear it with
+              </p>
+              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3">
+                {pairs.map((p) => (
+                  <Link
+                    key={p.id}
+                    to="/product/$slug"
+                    params={{ slug: p.slug }}
+                    className="group block"
+                  >
+                    <div className="img-zoom aspect-[4/5] bg-sand/40">
+                      <img
+                        src={p.images[0]}
+                        alt={p.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <p className="mt-2 text-[11px] leading-snug text-ink group-hover:text-ritual sm:text-xs">
+                      {p.name}
+                    </p>
+                    <p className="text-[10px] font-light text-washed sm:text-[11px]">
+                      {formatINR(p.price)}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
-  );
-}
-
-function Tile({ label, to, children }: { label: string; to: string; children: React.ReactNode }) {
-  return (
-    <Link
-      to="/product/$slug"
-      params={{ slug: to }}
-      className="group block w-[62vw] flex-none snap-start sm:w-auto"
-    >
-      <div className="img-zoom aspect-[4/5] overflow-hidden bg-sand/40">{children}</div>
-      <p className="mt-3 font-display text-lg italic text-ink group-hover:text-ritual">{label}</p>
-    </Link>
-  );
-}
-
-/*
- * A look: the styled photo from Shopify Files if it has been uploaded (tries each file type
- * in turn), otherwise the piece beside its pairing, otherwise nothing.
- */
-function LookTile({
-  look,
-  piece,
-  pair,
-}: {
-  look: StyleLook;
-  piece: CatalogProduct;
-  pair: CatalogProduct | undefined;
-}) {
-  const [attempt, setAttempt] = useState(0);
-  const ext = STYLE_PHOTO_EXTENSIONS[attempt];
-
-  if (ext) {
-    return (
-      <Tile label={look.label} to={piece.slug}>
-        <img
-          src={`${STYLE_PHOTO_BASE}${look.photo}.${ext}`}
-          alt={`${piece.name}, ${look.label.toLowerCase()}`}
-          loading="lazy"
-          onError={() => setAttempt((a) => a + 1)}
-          // A server-rendered image can fail before React attaches onError; catch that here.
-          ref={(el) => {
-            if (el?.complete && el.naturalWidth === 0) setAttempt((a) => a + 1);
-          }}
-          className="h-full w-full object-cover"
-        />
-      </Tile>
-    );
-  }
-  if (!pair) return null;
-  return (
-    <Tile label={`${look.label} · ${pair.name}`} to={pair.slug}>
-      <div className="grid h-full grid-cols-2 gap-px bg-ivory">
-        <img
-          src={piece.images[0]}
-          alt={piece.name}
-          loading="lazy"
-          className="h-full w-full object-cover"
-        />
-        <img
-          src={pair.images[0]}
-          alt={pair.name}
-          loading="lazy"
-          className="h-full w-full object-cover"
-        />
-      </div>
-    </Tile>
   );
 }
